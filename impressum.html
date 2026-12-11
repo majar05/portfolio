@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-page="impressum">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum ✦ Maja Rytkowska</title>
+  <meta name="description" content="Impressum (legal notice) of Maja Rytkowska's portfolio website.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        if (!rm && sessionStorage.getItem('curtain')) h.classList.add('is-arriving');
+        sessionStorage.removeItem('curtain');
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <!-- Fonts and scripts are all stored on this site: nothing loads from Google or a CDN -->
+  <link rel="preload" href="assets/fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/ScrambleTextPlugin.min.js" defer></script>
+  <script src="js/ascii.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="curtain" aria-hidden="true"><span class="curtain__label">✦ one moment ✦</span></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Maja Rytkowska, home">maja<span>✦</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a class="nav__link" href="index.html#about" data-hover-scramble>about</a></li>
+        <li><a class="nav__link" href="projects.html" data-hover-scramble>projects</a></li>
+        <li><a class="nav__link" href="cv.html" data-hover-scramble>cv</a></li>
+        <li><a class="nav__link" href="index.html#contact" data-hover-scramble>contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="ascii ascii--stars" data-art="stars" data-seed="23"></div>
+    <div class="ascii ascii--tr" data-art="bow" data-tone="soft" data-float></div>
+
+    <section class="page-head">
+      <p class="label">legal notice</p>
+      <h1>impressum</h1>
+    </section>
+
+    <!-- EDIT ME: replace everything in [square brackets] with your own details -->
+    <article class="legal-text">
+      <h2>Information according to § 5 DDG</h2>
+      <p>
+        Maja Rytkowska<br>
+        [Street and house number]<br>
+        [Postcode and city]<br>
+        Germany
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Email: <a class="link" href="mailto:maja.rytkowska@gmail.com">maja.rytkowska@gmail.com</a>
+        <!-- Optional: add a phone number here if you want a second way to be reached quickly -->
+      </p>
+
+      <h2>Responsible for the content according to § 18 (2) MStV</h2>
+      <p>
+        Maja Rytkowska<br>
+        [Street and house number]<br>
+        [Postcode and city]
+      </p>
+
+      <h2>About this website</h2>
+      <p>This is a private, non-commercial portfolio website, created as part of my studies in Creative Industries Management at SRH University Berlin.</p>
+
+      <h2>Links to other websites</h2>
+      <p>This website links to external sites such as Instagram and TikTok. I have no influence on their content, so their operators are responsible for it. I checked the links when I added them and found nothing unlawful. If I learn that a linked page breaks the law, I will remove the link.</p>
+
+      <h2>Copyright</h2>
+      <p>The texts, photos and design on this website are my own work unless stated otherwise. Please ask me before reusing them.</p>
+      <p>Fonts: Bagel Fat One and DM Mono, both under the SIL Open Font License 1.1. Animations: GSAP by GreenSock, under its standard license. All of them are stored on this website itself.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ascii ascii--lace" data-art="lace" data-tone="pink"></div>
+    <p>© <span class="js-year">2026</span> maja rytkowska</p>
+    <nav class="legal" aria-label="Legal">
+      <a class="link" href="impressum.html" aria-current="page">impressum</a>
+      <a class="link" href="privacy.html">privacy</a>
+    </nav>
+    <a class="link" href="index.html">← back home</a>
+  </footer>
+</body>
+</html>

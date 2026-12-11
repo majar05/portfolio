@@ -1,329 +1,205 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-page="home">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maja Rytkowska ✦ portfolio</title>
+  <meta name="description" content="Maja Rytkowska: Creative Industries Management student at SRH University Berlin. Soft, raw and a little bit unfiltered.">
 
-  <title>[Your Name] | [Your Title]</title>
-  <meta name="description" content="[Short description of you and your work, around 150 characters.]">
-
-  <!-- Open Graph (link previews on social media). Replace the placeholder values. -->
+  <!-- Link previews (social media need full URLs here) -->
+  <meta property="og:title" content="Maja Rytkowska ✦ portfolio">
+  <meta property="og:description" content="Creative Industries Management student at SRH University Berlin.">
+  <meta property="og:image" content="https://majar05.github.io/portfolio/assets/images/booth-1.jpg">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="[Your Name] | [Your Title]">
-  <meta property="og:description" content="[Short description of you and your work.]">
-  <meta property="og:url" content="https://[your-domain].com/">
-  <meta property="og:image" content="https://[your-domain].com/assets/images/og-image.png">
 
-  <!-- Favicon: add your icon file to /assets/icons/ -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- All styles are pulled in through main.css -->
+  <!-- Runs first: decides if the intro or the page curtain should show -->
+  <script>
+    (function (h) {
+      h.classList.add('js');
+      var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        if (!rm && h.dataset.page === 'home' && !sessionStorage.getItem('intro')) h.classList.add('show-intro');
+        else if (!rm && sessionStorage.getItem('curtain')) h.classList.add('is-arriving');
+        sessionStorage.removeItem('curtain');
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+
+  <!-- Fonts and scripts are all stored on this site: nothing loads from Google or a CDN -->
+  <link rel="preload" href="assets/fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css">
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/ScrambleTextPlugin.min.js" defer></script>
+  <script src="js/ascii.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-
-  <!-- Skip link: lets keyboard users jump past the navigation -->
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==================================================
-       HEADER / NAVIGATION
-       ================================================== -->
-  <header class="site-header" id="top">
-    <div class="container site-header__inner">
-      <a class="site-header__logo" href="#hero">[Your Name]</a>
-
-      <!-- Hamburger button: only visible on small screens (see layout.css) -->
-      <button class="nav-toggle"
-              type="button"
-              aria-expanded="false"
-              aria-controls="primary-nav"
-              aria-label="Open menu">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
-
-      <nav class="nav" id="primary-nav" aria-label="Primary">
-        <ul class="nav__list">
-          <li class="nav__item"><a class="nav__link" href="#about">About</a></li>
-          <li class="nav__item"><a class="nav__link" href="#projects">Projects</a></li>
-          <li class="nav__item"><a class="nav__link" href="#experience">Experience</a></li>
-          <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  <!-- Intro: photo-booth countdown (first visit only) -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__frame"></div>
+    <p class="intro__top">✦ photo booth ✦ 4 poses</p>
+    <p class="intro__rec">rec</p>
+    <div class="intro__stage">
+      <span class="intro__word">3</span>
+      <span class="intro__word">2</span>
+      <span class="intro__word">1</span>
+      <span class="intro__word intro__word--smile">smile!</span>
     </div>
+    <p class="intro__skip">click to skip</p>
+    <div class="ascii ascii--lace" data-art="lace" data-tone="red" data-still></div>
+    <div class="intro__flash"></div>
+  </div>
+
+  <!-- Curtain for page transitions -->
+  <div class="curtain" aria-hidden="true"><span class="curtain__label">✦ one moment ✦</span></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Maja Rytkowska, home">maja<span>✦</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a class="nav__link" href="#about" data-hover-scramble>about</a></li>
+        <li><a class="nav__link" href="projects.html" data-hover-scramble>projects</a></li>
+        <li><a class="nav__link" href="cv.html" data-hover-scramble>cv</a></li>
+        <li><a class="nav__link" href="#contact" data-hover-scramble>contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main">
 
-    <!-- ==================================================
-         HERO
-         Future styling: background image/visual, intro animation
-         ================================================== -->
-    <section class="hero section" id="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <p class="hero__greeting">Hi, I'm</p>
-        <h1 class="hero__title" id="hero-title">[Your Name]</h1>
-        <p class="hero__tagline">[Your Title / Tagline, e.g. Front-End Developer]</p>
-        <p class="hero__intro">[One-line intro. Lorem ipsum dolor sit amet, consectetur adipiscing elit.]</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="#projects">View my work</a>
-          <a class="button button--secondary" href="#contact">Contact me</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="ascii ascii--stars" data-art="stars" data-seed="11"></div>
+      <div class="ascii ascii--tl" data-art="flourish" data-seed="7" data-parallax="-18"></div>
+      <div class="ascii ascii--br" data-art="flourish" data-seed="21" data-flip="xy" data-parallax="12"></div>
+      <div class="ascii ascii--bow" data-art="bow" data-tone="soft" data-float></div>
+
+      <h1 class="hero__name" id="hero-title">
+        <span class="hero__first" data-hero-word>maja</span>
+        <span class="hero__last" data-hero-word>rytkowska</span>
+      </h1>
+
+      <figure class="booth" aria-label="Photo-booth strip with four photos of Maja">
+        <div class="booth__sway">
+          <div class="booth__tilt">
+            <div class="ascii booth__bow" data-art="bow" data-tone="pink" data-still></div>
+            <div class="booth__strip">
+              <div class="booth__frame"><img src="assets/images/booth-1.jpg" alt="Maja, close-up portrait, looking into the camera" width="675" height="900"></div>
+              <div class="booth__frame"><img src="assets/images/booth-2.jpg" alt="Maja pulling a face in a subway station" width="900" height="675" style="object-position: 48% 40%"></div>
+              <div class="booth__frame"><img src="assets/images/booth-3.jpg" alt="Maja taking a mirror selfie in blue light" width="900" height="675" style="object-position: 35% 40%"></div>
+              <div class="booth__frame"><img src="assets/images/booth-4.jpg" alt="Maja in a black top taking a mirror selfie" width="900" height="505" style="object-position: 38% 30%"></div>
+              <figcaption class="booth__caption">berlin ✦ 2026</figcaption>
+            </div>
+          </div>
         </div>
-      </div>
+        <p class="booth__hint" aria-hidden="true">← touch me, I swing</p>
+      </figure>
+
+      <p class="hero__meta">creative industries management<br><strong>SRH University Berlin</strong></p>
+
+      <p class="hero__intro">
+        Hi, I'm Maja. I collect moments, people and pretty things,
+        and I'm learning how culture turns into careers.
+      </p>
+
+      <a class="hero__scroll link" href="#about">scroll <span>↓</span></a>
     </section>
 
-    <!-- ==================================================
-         ABOUT
-         ================================================== -->
+    <!-- ============ RIBBONS (marquee) ============ -->
+    <div class="ribbons" aria-label="Things I love: creative industries, photo booths, independent magazines, lace and ribbons, Berlin">
+      <div class="ribbon ribbon--line" aria-hidden="true">
+        <div class="ribbon__track">
+          <span class="ribbon__item">intimate<i>✦</i></span><span class="ribbon__item">visceral<i>✦</i></span><span class="ribbon__item">unfiltered<i>✦</i></span><span class="ribbon__item">archive<i>✦</i></span><span class="ribbon__item">print<i>✦</i></span><span class="ribbon__item">image<i>✦</i></span><span class="ribbon__item">music<i>✦</i></span><span class="ribbon__item">people<i>✦</i></span>
+          <span class="ribbon__item">intimate<i>✦</i></span><span class="ribbon__item">visceral<i>✦</i></span><span class="ribbon__item">unfiltered<i>✦</i></span><span class="ribbon__item">archive<i>✦</i></span><span class="ribbon__item">print<i>✦</i></span><span class="ribbon__item">image<i>✦</i></span><span class="ribbon__item">music<i>✦</i></span><span class="ribbon__item">people<i>✦</i></span>
+        </div>
+      </div>
+      <div class="ribbon ribbon--pink" aria-hidden="true">
+        <div class="ribbon__track">
+          <span class="ribbon__item">creative industries<i>✦</i></span><span class="ribbon__item">photo booths<i>✦</i></span><span class="ribbon__item">indie magazines<i>✦</i></span><span class="ribbon__item">lace &amp; ribbons<i>✦</i></span><span class="ribbon__item">berlin<i>✦</i></span><span class="ribbon__item">girlhood<i>✦</i></span>
+          <span class="ribbon__item">creative industries<i>✦</i></span><span class="ribbon__item">photo booths<i>✦</i></span><span class="ribbon__item">indie magazines<i>✦</i></span><span class="ribbon__item">lace &amp; ribbons<i>✦</i></span><span class="ribbon__item">berlin<i>✦</i></span><span class="ribbon__item">girlhood<i>✦</i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
     <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section__title" id="about-title">About</h2>
+      <div class="ascii ascii--lace" data-art="lace"></div>
+      <div class="ascii ascii--vine" data-art="vine" data-tone="pink" data-seed="5"></div>
 
-        <div class="about__content">
-          <!-- Photo: replace src with assets/images/your-photo.jpg -->
-          <figure class="about__photo">
-            <img class="about__image"
-                 src="assets/images/profile-placeholder.jpg"
-                 alt="Portrait of [Your Name]"
-                 width="400" height="400">
-          </figure>
+      <div class="about__inner wrap">
+        <p class="label" data-scramble>(01) about me</p>
 
-          <div class="about__text">
-            <p class="about__bio">[Short bio.] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+        <h2 class="about__title" id="about-title" data-split="chars">soft, raw <em>&amp;</em> a little bit <span class="pink">unfiltered</span></h2>
 
-            <h3 class="about__subtitle">Skills &amp; Tools</h3>
-            <ul class="skills-list">
-              <li class="skills-list__item">[Skill 1]</li>
-              <li class="skills-list__item">[Skill 2]</li>
-              <li class="skills-list__item">[Skill 3]</li>
-              <li class="skills-list__item">[Tool 1]</li>
-              <li class="skills-list__item">[Tool 2]</li>
-              <li class="skills-list__item">[Tool 3]</li>
-            </ul>
-
-            <!-- Optional: put your CV at assets/cv/cv.pdf -->
-            <a class="button button--secondary" href="assets/cv/cv.pdf" download>Download CV</a>
-          </div>
+        <div class="about__text" data-split="lines">
+          <!-- EDIT ME: rewrite this in your own words -->
+          <p>I'm <strong>Maja Rytkowska</strong>, a Creative Industries Management student at SRH University Berlin.</p>
+          <p>I'm drawn to the soft, imperfect side of culture: independent magazines, photo booths, lace, frilly dresses and the quiet connection between women. I want to understand how ideas like these become brands, events and things people can hold.</p>
         </div>
+
+        <ul class="about__tags" data-pop>
+          <li class="tag">creative industries</li>
+          <li class="tag">SRH berlin</li>
+          <li class="tag">indie print</li>
+          <li class="tag">photo booths</li>
+          <li class="tag">lace &gt; logos</li>
+          <li class="tag">brand stuff</li>
+          <li class="tag">tiktok brain</li>
+          <li class="tag">womanhood</li>
+        </ul>
+
+        <p class="about__cta"><a class="btn" href="cv.html">read my cv <span class="btn__star">✦</span></a></p>
       </div>
     </section>
 
-    <!-- ==================================================
-         PROJECTS
-         Copy/paste an <article class="project-card"> to add more.
-         Future styling: card hover effects, image overlays
-         ================================================== -->
-    <section class="projects section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <h2 class="section__title" id="projects-title">Projects</h2>
-
-        <div class="projects__grid">
-
-          <!-- Project card 1 -->
-          <article class="project-card">
-            <img class="project-card__image"
-                 src="assets/images/project-1.jpg"
-                 alt="Screenshot of [Project Title 1]"
-                 width="600" height="400" loading="lazy">
-            <div class="project-card__body">
-              <h3 class="project-card__title">[Project Title 1]</h3>
-              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-              <ul class="project-card__tags" aria-label="Technologies used">
-                <li class="tag">[HTML]</li>
-                <li class="tag">[CSS]</li>
-                <li class="tag">[JavaScript]</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 1]</span></a>
-                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 1]</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project card 2 -->
-          <article class="project-card">
-            <img class="project-card__image"
-                 src="assets/images/project-2.jpg"
-                 alt="Screenshot of [Project Title 2]"
-                 width="600" height="400" loading="lazy">
-            <div class="project-card__body">
-              <h3 class="project-card__title">[Project Title 2]</h3>
-              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-              <ul class="project-card__tags" aria-label="Technologies used">
-                <li class="tag">[Tech 1]</li>
-                <li class="tag">[Tech 2]</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 2]</span></a>
-                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 2]</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project card 3 -->
-          <article class="project-card">
-            <img class="project-card__image"
-                 src="assets/images/project-3.jpg"
-                 alt="Screenshot of [Project Title 3]"
-                 width="600" height="400" loading="lazy">
-            <div class="project-card__body">
-              <h3 class="project-card__title">[Project Title 3]</h3>
-              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-              <ul class="project-card__tags" aria-label="Technologies used">
-                <li class="tag">[Tech 1]</li>
-                <li class="tag">[Tech 2]</li>
-                <li class="tag">[Tech 3]</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 3]</span></a>
-                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 3]</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project card 4 -->
-          <article class="project-card">
-            <img class="project-card__image"
-                 src="assets/images/project-4.jpg"
-                 alt="Screenshot of [Project Title 4]"
-                 width="600" height="400" loading="lazy">
-            <div class="project-card__body">
-              <h3 class="project-card__title">[Project Title 4]</h3>
-              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-              <ul class="project-card__tags" aria-label="Technologies used">
-                <li class="tag">[Tech 1]</li>
-                <li class="tag">[Tech 2]</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 4]</span></a>
-                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 4]</span></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================
-         EXPERIENCE / EDUCATION (timeline)
-         Copy/paste an <li class="timeline__item"> to add entries.
-         Future styling: timeline line, dots/markers
-         ================================================== -->
-    <section class="experience section" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <h2 class="section__title" id="experience-title">Experience &amp; Education</h2>
-
-        <ol class="timeline">
-          <li class="timeline__item">
-            <article class="timeline__entry">
-              <h3 class="timeline__role">[Job Title]</h3>
-              <p class="timeline__place">[Company Name], [City]</p>
-              <p class="timeline__dates">
-                <time datetime="2023-01">[Jan 2023]</time> – <span>Present</span>
-              </p>
-              <p class="timeline__description">[What you did.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            </article>
-          </li>
-
-          <li class="timeline__item">
-            <article class="timeline__entry">
-              <h3 class="timeline__role">[Previous Job Title]</h3>
-              <p class="timeline__place">[Company Name], [City]</p>
-              <p class="timeline__dates">
-                <time datetime="2021-06">[Jun 2021]</time> – <time datetime="2022-12">[Dec 2022]</time>
-              </p>
-              <p class="timeline__description">[What you did.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            </article>
-          </li>
-
-          <li class="timeline__item">
-            <article class="timeline__entry">
-              <h3 class="timeline__role">[Degree / Course]</h3>
-              <p class="timeline__place">[School / University], [City]</p>
-              <p class="timeline__dates">
-                <time datetime="2017-09">[Sep 2017]</time> – <time datetime="2021-06">[Jun 2021]</time>
-              </p>
-              <p class="timeline__description">[Focus, thesis or achievements.] Lorem ipsum dolor sit amet.</p>
-            </article>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ==================================================
-         CONTACT
-         ================================================== -->
+    <!-- ============ CONTACT ============ -->
     <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 class="section__title" id="contact-title">Contact</h2>
+      <div class="ascii ascii--stars" data-art="stars" data-seed="4"></div>
+      <div class="ascii ascii--bow" data-art="bow" data-tone="soft"></div>
 
-        <div class="contact__content">
-          <div class="contact__info">
-            <p class="contact__intro">[Short invitation to get in touch.] Lorem ipsum dolor sit amet.</p>
-            <p class="contact__email">
-              <a href="mailto:[you@example.com]">[you@example.com]</a>
-            </p>
+      <p class="label" data-scramble>(02) contact</p>
+      <h2 class="contact__title" id="contact-title" data-split="chars">say cheese!</h2>
+      <p class="contact__lead">Want to make something together, or just say hi? Slide into my inbox ↓</p>
 
-            <ul class="social-list" aria-label="Social links">
-              <li class="social-list__item"><a class="social-list__link" href="https://github.com/[username]">GitHub</a></li>
-              <li class="social-list__item"><a class="social-list__link" href="https://www.linkedin.com/in/[username]">LinkedIn</a></li>
-              <li class="social-list__item"><a class="social-list__link" href="#">[Other]</a></li>
-            </ul>
-          </div>
-
-          <!--
-            CONTACT FORM: there is no backend.
-            To make it send messages, connect a form service here, e.g.:
-              - Formspree:  action="https://formspree.io/f/[your-id]" method="POST"
-              - Netlify Forms: add the attribute  data-netlify="true"
-              - Getform, Basin, etc.
-            Then remove the preventDefault handler in js/main.js (see "Contact form").
-          -->
-          <form class="contact-form" id="contact-form" action="#" method="post">
-            <div class="contact-form__field">
-              <label class="contact-form__label" for="contact-name">Name</label>
-              <input class="contact-form__input" type="text" id="contact-name" name="name" autocomplete="name" required>
-            </div>
-
-            <div class="contact-form__field">
-              <label class="contact-form__label" for="contact-email">Email</label>
-              <input class="contact-form__input" type="email" id="contact-email" name="email" autocomplete="email" required>
-            </div>
-
-            <div class="contact-form__field">
-              <label class="contact-form__label" for="contact-message">Message</label>
-              <textarea class="contact-form__textarea" id="contact-message" name="message" rows="6" required></textarea>
-            </div>
-
-            <button class="button button--primary contact-form__submit" type="submit">Send message</button>
-
-            <!-- Status message shown by main.js after submit (announced to screen readers) -->
-            <p class="contact-form__status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+      <div class="contact__mail">
+        <a class="contact__email" href="mailto:maja.rytkowska@gmail.com" data-wave>maja.rytkowska@gmail.com</a>
+        <button class="contact__copy" type="button" data-copy="maja.rytkowska@gmail.com">copy</button>
+        <span class="stamp" role="status"></span>
       </div>
-    </section>
 
+      <ul class="stickers" data-pop>
+        <li>
+          <a class="sticker sticker--pink" href="https://instagram.com/howismaja" target="_blank" rel="noopener">
+            <span class="sticker__k">instagram</span>
+            <span class="sticker__v">@howismaja</span>
+          </a>
+        </li>
+        <li>
+          <a class="sticker sticker--red" href="https://tiktok.com/@howismaja" target="_blank" rel="noopener">
+            <span class="sticker__k">tiktok</span>
+            <span class="sticker__v">@howismaja</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 
-  <!-- ==================================================
-       FOOTER
-       ================================================== -->
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p class="site-footer__copy">
-        &copy; <span class="js-year">2026</span> [Your Name]. All rights reserved.
-      </p>
-      <ul class="social-list" aria-label="Social links">
-        <li class="social-list__item"><a class="social-list__link" href="https://github.com/[username]">GitHub</a></li>
-        <li class="social-list__item"><a class="social-list__link" href="https://www.linkedin.com/in/[username]">LinkedIn</a></li>
-        <li class="social-list__item"><a class="social-list__link" href="#">[Other]</a></li>
-      </ul>
-    </div>
+    <div class="ascii ascii--lace" data-art="lace" data-tone="pink"></div>
+    <p>© <span class="js-year">2026</span> maja rytkowska</p>
+    <nav class="legal" aria-label="Legal">
+      <a class="link" href="impressum.html">impressum</a>
+      <a class="link" href="privacy.html">privacy</a>
+    </nav>
+    <a class="link" href="#top">back to top ↑</a>
   </footer>
-
-  <script src="js/main.js"></script>
 </body>
 </html>

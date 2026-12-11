@@ -1,53 +1,52 @@
 /* ==========================================================
-   variables.css: design tokens (CSS custom properties)
-   Placeholder neutral values. Change these to restyle the site.
+   variables.css: design tokens
+   Change these to restyle the whole site.
    ========================================================== */
 
 :root {
-  /* ---------- Colors (neutral placeholders) ---------- */
-  --color-bg: #ffffff;
-  --color-surface: #f5f5f5;      /* cards, alternating sections */
-  --color-text: #1a1a1a;
-  --color-text-muted: #595959;
-  --color-border: #d4d4d4;
-  --color-primary: #1a1a1a;      /* buttons, links */
-  --color-primary-contrast: #ffffff;
-  --color-focus: #005fcc;        /* focus outline: keep it high-contrast */
+  /* ---------- Colours ---------- */
+  --color-bg: #ffffff;          /* white paper */
+  --color-ink: #1d1a1a;         /* almost-black text */
+  --color-muted: #6f6767;       /* small labels */
+  --color-line: #e6e0e0;        /* hairlines, paper edges */
+  --color-red: #c8102e;         /* cherry red: main accent */
+  --color-pink: #f3c5cc;        /* ballerina pink: second accent */
+  --color-pink-deep: #e9a9b4;
+  --color-focus: #c8102e;
+
+  /* ASCII art tones: soft greys so it reads as texture */
+  --ascii-grey: #cbc3c3;
+  --ascii-soft: #e3dddd;
+  --ascii-pink: #eeb0bb;
 
   /* ---------- Typography ---------- */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-family-heading: var(--font-family-base);
+  --font-display: "Bagel Fat One", "Cooper Black", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --font-size-sm: 0.875rem;   /* 14px */
-  --font-size-base: 1rem;     /* 16px */
-  --font-size-md: 1.125rem;   /* 18px */
-  --font-size-lg: 1.5rem;     /* 24px */
-  --font-size-xl: 2rem;       /* 32px */
-  --font-size-xxl: 2.5rem;    /* 40px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  --text-xl: clamp(2.2rem, 1.2rem + 5vw, 5.5rem);
+  --text-hero: clamp(4.2rem, 1rem + 13vw, 15rem);
 
-  --font-weight-normal: 400;
-  --font-weight-bold: 700;
-
-  /* ---------- Spacing scale ---------- */
+  /* ---------- Spacing ---------- */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-xxl: 4rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-xxl: clamp(5rem, 3rem + 8vw, 10rem);
 
   /* ---------- Layout ---------- */
-  --container-max-width: 70rem;  /* ~1120px */
-  --container-padding: var(--space-md);
+  --page-pad: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --max-width: 82rem;
   --header-height: 4rem;
-  --radius: 0;                   /* set e.g. 0.5rem for rounded corners */
 
-  /* ---------- Breakpoints (reference only) ----------
-     Custom properties can't be used inside @media queries,
-     so these are documented here and written out in layout.css:
-       --bp-tablet:  40em  (640px)
-       --bp-desktop: 64em  (1024px)
-  */
-  --bp-tablet: 40em;
-  --bp-desktop: 64em;
+  /* ---------- Motion ---------- */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Breakpoints (reference only; written out in the media queries):
+     tablet 40em (640px), desktop 64em (1024px) */
 }
