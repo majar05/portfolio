@@ -1,0 +1,4 @@
+CV / RESUME
+===========
+Put your CV here as cv.pdf. The "Download CV" button in the About section
+links to assets/cv/cv.pdf. Update that link if you use a different file name.

@@ -1,0 +1,6 @@
+ICONS
+=====
+Put the favicon and any icons here.
+index.html links: assets/icons/favicon.svg
+(Change the <link rel="icon"> in index.html if you use .png or .ico instead.)
+Social icons (GitHub, LinkedIn, ...) as SVG files can also go here.

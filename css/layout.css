@@ -1,0 +1,227 @@
+/* ==========================================================
+   layout.css: structure only (containers, grids, nav)
+   Mobile-first: base styles are for phones; media queries
+   add tablet (40em) and desktop (64em) layouts.
+   ========================================================== */
+
+/* ---------- Container ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: var(--space-xxl);
+  /* Keeps section headings visible below the sticky header when jumping to anchors */
+  scroll-margin-top: var(--header-height);
+}
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+/* Mobile: nav is hidden until the hamburger is opened */
+.nav {
+  display: none;
+  width: 100%;
+}
+
+.nav.is-open {
+  display: block;
+}
+
+/* No-JS fallback: always show the nav and hide the useless toggle */
+.no-js .nav {
+  display: block;
+}
+
+.no-js .nav-toggle {
+  display: none;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+}
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;   /* 44px: comfortable touch target */
+  height: 2.75rem;
+  padding: var(--space-sm);
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+}
+
+/* ---------- Hero ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* ---------- About ---------- */
+.about__content {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.about__photo {
+  max-width: 20rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- Projects grid ---------- */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--space-sm);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.project-card__links {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: auto; /* pins links to the bottom of the card */
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ---------- Contact ---------- */
+.contact__content {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+}
+
+/* ---------- Social links ---------- */
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* ---------- Footer ---------- */
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+}
+
+
+/* ==========================================================
+   TABLET (min-width: 40em / 640px)
+   ========================================================== */
+@media (min-width: 40em) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__content {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+/* ==========================================================
+   DESKTOP (min-width: 64em / 1024px)
+   ========================================================== */
+@media (min-width: 64em) {
+  /* Nav is always visible; hamburger is hidden */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    width: auto;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    gap: var(--space-lg);
+    padding-block: 0;
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact__content {
+    grid-template-columns: 1fr 1fr;
+  }
+}

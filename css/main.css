@@ -1,0 +1,189 @@
+/* ==========================================================
+   main.css: entry point
+   index.html links only this file. It imports the others in
+   order, then holds base styles and empty sections for your
+   visual design.
+   ========================================================== */
+
+@import url("reset.css");
+@import url("variables.css");
+@import url("layout.css");
+
+
+/* ==========================================================
+   BASE
+   Minimal defaults only. Add your typography here.
+   ========================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1 { font-size: var(--font-size-xxl); }
+h2 { font-size: var(--font-size-xl); }
+h3 { font-size: var(--font-size-lg); }
+
+/* Space between paragraphs and blocks */
+p + p,
+p + ul,
+ul + p {
+  margin-top: var(--space-md);
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY HELPERS
+   ========================================================== */
+
+/* Visible focus state for keyboard users (keep this!) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Main gets focus from the skip link; no outline needed there */
+main:focus {
+  outline: none;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================
+   COMPONENTS: minimal functional styles
+   ========================================================== */
+
+/* Buttons (shared by links and <button>) */
+.button {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+/* Header needs a background so content doesn't show through while sticky */
+.site-header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__logo {
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+/* Form fields need a visible border to be usable */
+.contact-form__input,
+.contact-form__textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+}
+
+/* Image placeholders: gray box shown until real images are added */
+.about__image,
+.project-card__image {
+  width: 100%;
+  background-color: var(--color-surface);
+}
+
+.project-card__image {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.about__image {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.section__title {
+  margin-bottom: var(--space-xl);
+}
+
+
+/* ==========================================================
+   YOUR VISUAL DESIGN STARTS HERE
+   Each block below is intentionally empty.
+   ========================================================== */
+
+/* ---------- Typography (web fonts, sizes, line heights) ---------- */
+
+
+/* ---------- Header / Navigation ---------- */
+/* e.g. link hover states, active link, hamburger -> X animation */
+
+
+/* ---------- Hero ---------- */
+/* e.g. background, large type, entrance animation */
+
+
+/* ---------- About ---------- */
+/* e.g. photo frame, skill "pills" */
+
+
+/* ---------- Projects ---------- */
+/* e.g. card borders/shadows, hover lift, image zoom */
+
+
+/* ---------- Tags ---------- */
+
+
+/* ---------- Experience timeline ---------- */
+/* e.g. vertical line and dots using ::before */
+
+
+/* ---------- Contact / Form ---------- */
+/* e.g. input focus styles, button hover, success/error states */
+
+
+/* ---------- Footer ---------- */
+
+
+/* ---------- Effects & animations ---------- */
+/* Wrap motion in @media (prefers-reduced-motion: no-preference) { ... } */

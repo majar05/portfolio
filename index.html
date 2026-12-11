@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>[Your Name] | [Your Title]</title>
+  <meta name="description" content="[Short description of you and your work, around 150 characters.]">
+
+  <!-- Open Graph (link previews on social media). Replace the placeholder values. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Your Name] | [Your Title]">
+  <meta property="og:description" content="[Short description of you and your work.]">
+  <meta property="og:url" content="https://[your-domain].com/">
+  <meta property="og:image" content="https://[your-domain].com/assets/images/og-image.png">
+
+  <!-- Favicon: add your icon file to /assets/icons/ -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- All styles are pulled in through main.css -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ==================================================
+       HEADER / NAVIGATION
+       ================================================== -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#hero">[Your Name]</a>
+
+      <!-- Hamburger button: only visible on small screens (see layout.css) -->
+      <button class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-nav"
+              aria-label="Open menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li class="nav__item"><a class="nav__link" href="#about">About</a></li>
+          <li class="nav__item"><a class="nav__link" href="#projects">Projects</a></li>
+          <li class="nav__item"><a class="nav__link" href="#experience">Experience</a></li>
+          <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ==================================================
+         HERO
+         Future styling: background image/visual, intro animation
+         ================================================== -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__greeting">Hi, I'm</p>
+        <h1 class="hero__title" id="hero-title">[Your Name]</h1>
+        <p class="hero__tagline">[Your Title / Tagline, e.g. Front-End Developer]</p>
+        <p class="hero__intro">[One-line intro. Lorem ipsum dolor sit amet, consectetur adipiscing elit.]</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#projects">View my work</a>
+          <a class="button button--secondary" href="#contact">Contact me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         ABOUT
+         ================================================== -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">About</h2>
+
+        <div class="about__content">
+          <!-- Photo: replace src with assets/images/your-photo.jpg -->
+          <figure class="about__photo">
+            <img class="about__image"
+                 src="assets/images/profile-placeholder.jpg"
+                 alt="Portrait of [Your Name]"
+                 width="400" height="400">
+          </figure>
+
+          <div class="about__text">
+            <p class="about__bio">[Short bio.] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+
+            <h3 class="about__subtitle">Skills &amp; Tools</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item">[Skill 1]</li>
+              <li class="skills-list__item">[Skill 2]</li>
+              <li class="skills-list__item">[Skill 3]</li>
+              <li class="skills-list__item">[Tool 1]</li>
+              <li class="skills-list__item">[Tool 2]</li>
+              <li class="skills-list__item">[Tool 3]</li>
+            </ul>
+
+            <!-- Optional: put your CV at assets/cv/cv.pdf -->
+            <a class="button button--secondary" href="assets/cv/cv.pdf" download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PROJECTS
+         Copy/paste an <article class="project-card"> to add more.
+         Future styling: card hover effects, image overlays
+         ================================================== -->
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+
+        <div class="projects__grid">
+
+          <!-- Project card 1 -->
+          <article class="project-card">
+            <img class="project-card__image"
+                 src="assets/images/project-1.jpg"
+                 alt="Screenshot of [Project Title 1]"
+                 width="600" height="400" loading="lazy">
+            <div class="project-card__body">
+              <h3 class="project-card__title">[Project Title 1]</h3>
+              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li class="tag">[HTML]</li>
+                <li class="tag">[CSS]</li>
+                <li class="tag">[JavaScript]</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 1]</span></a>
+                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 1]</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project card 2 -->
+          <article class="project-card">
+            <img class="project-card__image"
+                 src="assets/images/project-2.jpg"
+                 alt="Screenshot of [Project Title 2]"
+                 width="600" height="400" loading="lazy">
+            <div class="project-card__body">
+              <h3 class="project-card__title">[Project Title 2]</h3>
+              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li class="tag">[Tech 1]</li>
+                <li class="tag">[Tech 2]</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 2]</span></a>
+                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 2]</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project card 3 -->
+          <article class="project-card">
+            <img class="project-card__image"
+                 src="assets/images/project-3.jpg"
+                 alt="Screenshot of [Project Title 3]"
+                 width="600" height="400" loading="lazy">
+            <div class="project-card__body">
+              <h3 class="project-card__title">[Project Title 3]</h3>
+              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li class="tag">[Tech 1]</li>
+                <li class="tag">[Tech 2]</li>
+                <li class="tag">[Tech 3]</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 3]</span></a>
+                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 3]</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project card 4 -->
+          <article class="project-card">
+            <img class="project-card__image"
+                 src="assets/images/project-4.jpg"
+                 alt="Screenshot of [Project Title 4]"
+                 width="600" height="400" loading="lazy">
+            <div class="project-card__body">
+              <h3 class="project-card__title">[Project Title 4]</h3>
+              <p class="project-card__description">[Short description.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="project-card__tags" aria-label="Technologies used">
+                <li class="tag">[Tech 1]</li>
+                <li class="tag">[Tech 2]</li>
+              </ul>
+              <div class="project-card__links">
+                <a class="project-card__link" href="#">Live demo<span class="visually-hidden"> of [Project Title 4]</span></a>
+                <a class="project-card__link" href="#">Source code<span class="visually-hidden"> of [Project Title 4]</span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         EXPERIENCE / EDUCATION (timeline)
+         Copy/paste an <li class="timeline__item"> to add entries.
+         Future styling: timeline line, dots/markers
+         ================================================== -->
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <h2 class="section__title" id="experience-title">Experience &amp; Education</h2>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <article class="timeline__entry">
+              <h3 class="timeline__role">[Job Title]</h3>
+              <p class="timeline__place">[Company Name], [City]</p>
+              <p class="timeline__dates">
+                <time datetime="2023-01">[Jan 2023]</time> – <span>Present</span>
+              </p>
+              <p class="timeline__description">[What you did.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </article>
+          </li>
+
+          <li class="timeline__item">
+            <article class="timeline__entry">
+              <h3 class="timeline__role">[Previous Job Title]</h3>
+              <p class="timeline__place">[Company Name], [City]</p>
+              <p class="timeline__dates">
+                <time datetime="2021-06">[Jun 2021]</time> – <time datetime="2022-12">[Dec 2022]</time>
+              </p>
+              <p class="timeline__description">[What you did.] Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </article>
+          </li>
+
+          <li class="timeline__item">
+            <article class="timeline__entry">
+              <h3 class="timeline__role">[Degree / Course]</h3>
+              <p class="timeline__place">[School / University], [City]</p>
+              <p class="timeline__dates">
+                <time datetime="2017-09">[Sep 2017]</time> – <time datetime="2021-06">[Jun 2021]</time>
+              </p>
+              <p class="timeline__description">[Focus, thesis or achievements.] Lorem ipsum dolor sit amet.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         CONTACT
+         ================================================== -->
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+
+        <div class="contact__content">
+          <div class="contact__info">
+            <p class="contact__intro">[Short invitation to get in touch.] Lorem ipsum dolor sit amet.</p>
+            <p class="contact__email">
+              <a href="mailto:[you@example.com]">[you@example.com]</a>
+            </p>
+
+            <ul class="social-list" aria-label="Social links">
+              <li class="social-list__item"><a class="social-list__link" href="https://github.com/[username]">GitHub</a></li>
+              <li class="social-list__item"><a class="social-list__link" href="https://www.linkedin.com/in/[username]">LinkedIn</a></li>
+              <li class="social-list__item"><a class="social-list__link" href="#">[Other]</a></li>
+            </ul>
+          </div>
+
+          <!--
+            CONTACT FORM: there is no backend.
+            To make it send messages, connect a form service here, e.g.:
+              - Formspree:  action="https://formspree.io/f/[your-id]" method="POST"
+              - Netlify Forms: add the attribute  data-netlify="true"
+              - Getform, Basin, etc.
+            Then remove the preventDefault handler in js/main.js (see "Contact form").
+          -->
+          <form class="contact-form" id="contact-form" action="#" method="post">
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-name">Name</label>
+              <input class="contact-form__input" type="text" id="contact-name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-email">Email</label>
+              <input class="contact-form__input" type="email" id="contact-email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-message">Message</label>
+              <textarea class="contact-form__textarea" id="contact-message" name="message" rows="6" required></textarea>
+            </div>
+
+            <button class="button button--primary contact-form__submit" type="submit">Send message</button>
+
+            <!-- Status message shown by main.js after submit (announced to screen readers) -->
+            <p class="contact-form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================
+       FOOTER
+       ================================================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">
+        &copy; <span class="js-year">2026</span> [Your Name]. All rights reserved.
+      </p>
+      <ul class="social-list" aria-label="Social links">
+        <li class="social-list__item"><a class="social-list__link" href="https://github.com/[username]">GitHub</a></li>
+        <li class="social-list__item"><a class="social-list__link" href="https://www.linkedin.com/in/[username]">LinkedIn</a></li>
+        <li class="social-list__item"><a class="social-list__link" href="#">[Other]</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
