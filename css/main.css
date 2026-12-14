@@ -321,7 +321,7 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
   position: relative;
   display: grid;
   gap: calc(var(--w) * 0.055);
-  padding: calc(var(--w) * 0.085) calc(var(--w) * 0.085) calc(var(--w) * 0.2);
+  padding: calc(var(--w) * 0.085) calc(var(--w) * 0.085) calc(var(--w) * 0.14);
   background: #fffdfc;
   /* scalloped bottom edge, like a lace hem */
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
@@ -354,16 +354,6 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
   mix-blend-mode: multiply;
   opacity: 0.55;
   pointer-events: none;
-}
-
-.booth__caption {
-  position: absolute;
-  inset: auto 0 calc(var(--w) * 0.06) 0;
-  font-size: calc(var(--w) * 0.052);
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--color-muted);
 }
 
 /* small bow, pinned low so it sits over the top of the first photo */
@@ -941,6 +931,16 @@ html:has(.sheet[open]) { overflow: hidden; }
   color: var(--color-muted);
 }
 
+.receipt__list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.receipt__list li::before {
+  content: "✦ ";
+  color: var(--color-red);
+}
+
 .receipt__total {
   display: flex;
   justify-content: space-between;
@@ -1031,8 +1031,12 @@ html:has(.sheet[open]) { overflow: hidden; }
   will-change: transform, opacity;
 }
 
-/* Curtain: pleated ballerina-pink fabric with a lace hem.
-   Drops down when you leave a page, lifts on the next one. */
+/* Curtain: white fabric with a soft grey dotted texture and a lace hem.
+   Drops down when you leave a page, lifts on the next one.
+   Background layers, top to bottom:
+   1. a slightly darker grey band at the hem, so you can see the edge move
+   2. + 3. two grids of tiny grey dots, offset like Braille characters
+   4. very faint white pleats, so it still feels like fabric */
 .curtain {
   position: fixed;
   inset: 0 0 auto 0;
@@ -1043,8 +1047,11 @@ html:has(.sheet[open]) { overflow: hidden; }
   pointer-events: none;
   transform: translateY(-112%);
   background:
+    linear-gradient(#e4dfdf 0 0) bottom / 100% 34px no-repeat,
+    radial-gradient(circle 1.1px, #d6cfcf 95%, #0000) 0 0 / 7px 13px,
+    radial-gradient(circle 1.1px, #e2dcdc 95%, #0000) 3.5px 6.5px / 7px 13px,
     repeating-linear-gradient(90deg,
-      #f3c5cc 0 26px, #f7d4d9 26px 38px, #efb9c2 38px 54px, #f3c5cc 54px 64px);
+      #fff 0 26px, #faf8f8 26px 38px, #f6f3f3 38px 54px, #fff 54px 64px);
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat,
                 radial-gradient(circle 14px at 50% 0, #000 96%, #0000) bottom / 30px 14px repeat-x;
           mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat,

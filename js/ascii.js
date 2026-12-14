@@ -6,7 +6,8 @@
    gets a <canvas> filled with text-character art that fits
    the element's size.
 
-   data-art   flourish | vine | bow | lace | stars | word
+   data-art   flourish | vine | flow | flower | bow | lace | stars | word
+              (bow is used only on the photo strip)
    data-tone  grey (default) | soft | pink | red | ink
    data-seed  any number: changes the random shapes
    data-flip  x, y or xy: mirrors the drawing
@@ -169,6 +170,91 @@
       ctx.restore();
     },
 
+    // Skin-like texture: wavy contour lines, like a fingerprint,
+    // the folds of skin or a topographic map. Every dot is tested:
+    // "is this spot on one of the lines?" The lines thin out at the
+    // edges, so the piece fades softly instead of ending in a box.
+    flow: function (ctx, W, H, rand) {
+      var spacing = 6.5;                                 // dots between two lines
+      var cx = W * (0.2 + rand() * 0.6), cy = H * (0.2 + rand() * 0.6);
+      var p1 = rand() * 6.3, p2 = rand() * 6.3, p3 = rand() * 6.3;
+      var f1 = 0.025 + rand() * 0.02, f2 = 0.02 + rand() * 0.02;
+      function field(x, y) {
+        // bend the space a little, so the rings become organic
+        var wx = x + 9 * Math.sin(y * f1 + p1);
+        var wy = y + 9 * Math.sin(x * f2 + p2);
+        var dx = wx - cx, dy = (wy - cy) * 1.25;
+        return Math.sqrt(dx * dx + dy * dy) / spacing + 0.8 * Math.sin(wx * 0.018 + wy * 0.011 + p3);
+      }
+      var img = ctx.createImageData(W, H);
+      var fade = Math.min(W, H) * 0.28;
+      for (var y = 0; y < H; y++) {
+        for (var x = 0; x < W; x++) {
+          var v = field(x, y);
+          var gx = field(x + 1, y) - v, gy = field(x, y + 1) - v;
+          var g = Math.sqrt(gx * gx + gy * gy) || 0.001;
+          // distance (in dots) to the nearest line
+          if (Math.abs(v - Math.round(v)) / g > 0.55) continue;
+          var edge = Math.min(x, y, W - 1 - x, H - 1 - y) / fade;
+          if (edge < 1 && rand() > edge * edge) continue;  // soft edges
+          if (rand() < 0.12) continue;                      // a few gaps: raw, not perfect
+          img.data[(y * W + x) * 4 + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    },
+
+    // A loose, open flower (a bit like a lily) on a long stem.
+    // Petals are a light mesh with an outline and a centre vein.
+    flower: function (ctx, W, H, rand) {
+      var m = Math.min(W, H);
+      var cx = W * 0.56, cy = H * 0.34;
+      var R = m * 0.4;
+      var lw = Math.max(1.1, m / 120);
+      ctx.lineWidth = lw;
+
+      // stem, curving down to the bottom left, with one long leaf
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.bezierCurveTo(cx - W * 0.04, cy + H * 0.3, cx - W * 0.32, cy + H * 0.32, W * 0.16, H * 0.99);
+      ctx.stroke();
+      leaf(ctx, cx - W * 0.12, cy + H * 0.38, 2.3, m * 0.32, m * 0.06);
+
+      // petals
+      var n = 6, start = rand() * Math.PI * 2;
+      for (var i = 0; i < n; i++) {
+        var ang = start + i / n * Math.PI * 2 + (rand() - 0.5) * 0.4;
+        var len = R * (0.72 + rand() * 0.38);
+        var wid = len * (0.26 + rand() * 0.1);
+        var curl = (rand() - 0.5) * 0.7;               // petals bend a little sideways
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.3, -wid, len * 0.78, -wid * 0.8 + curl * len * 0.2, len, curl * len * 0.32);
+        ctx.bezierCurveTo(len * 0.78, wid * 0.8 + curl * len * 0.2, len * 0.3, wid, 0, 0);
+        ctx.globalAlpha = 0.3; ctx.fill();
+        ctx.globalAlpha = 1; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(len * 0.15, 0);
+        ctx.quadraticCurveTo(len * 0.55, curl * len * 0.1, len * 0.88, curl * len * 0.28);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // stamens: thin lines with a dot at the end
+      for (var k = 0; k < 6; k++) {
+        var a = rand() * Math.PI * 2, l = R * (0.45 + rand() * 0.35);
+        var ex = cx + Math.cos(a) * l, ey = cy + Math.sin(a) * l;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.quadraticCurveTo(cx + Math.cos(a + 0.4) * l * 0.5, cy + Math.sin(a + 0.4) * l * 0.5, ex, ey);
+        ctx.stroke();
+        dot(ctx, ex, ey, lw * 1.5);
+      }
+    },
+
     // A bow with two loops, a knot and ribbon tails with V-cut ends
     bow: function (ctx, W, H) {
       var k = Math.min(W / 200, H / 165);
@@ -297,7 +383,7 @@
       piece.twinkle = new Float32Array(cols * rows);
       for (var i = 0; i < grid.length; i++) {
         grid[i] = '';
-        if (rand() < 0.011) { grid[i] = '*'; piece.twinkle[i] = rand() * Math.PI * 2; }
+        if (rand() < 0.007) { grid[i] = '*'; piece.twinkle[i] = rand() * Math.PI * 2; }
       }
       return grid;
     }

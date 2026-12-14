@@ -54,7 +54,7 @@ portfolio/
 │   └── reset.css       Makes all browsers start from the same defaults
 ├── js/
 │   ├── main.js         Cursor, page curtain, scroll animations, project pop-ups, slideshow
-│   ├── ascii.js        Draws the ASCII art (bows, lace, flourishes, stars)
+│   ├── ascii.js        Draws the ASCII art (skin-like lines, flowers, lace, flourishes, stars)
 │   └── vendor/         GSAP animation library (stored locally, not from a CDN)
 └── assets/
     ├── fonts/          Bagel Fat One + DM Mono (.woff2) and their licences
@@ -100,8 +100,8 @@ In the pop-up you can add more paragraphs: copy the whole `<p>...</p>` line.
 `data-split="chars"` (letters stretch in) · `data-split="lines"` (lines slide up) ·
 `data-scramble` (text scrambles in) · `data-pop` (children pop in like stickers) ·
 `data-float` (gentle sway).
-ASCII art: `<div class="ascii" data-art="bow" data-tone="pink"></div>`
-(art: flourish, vine, bow, lace, stars, word · tone: grey, soft, pink, red, ink).
+ASCII art: `<div class="ascii" data-art="flow" data-tone="soft"></div>`
+(art: flow, flower, flourish, vine, lace, stars, word, and bow only on the photo strip · tone: grey, soft, pink, red, ink).
 
 
 ## 4. Privacy and technical notes

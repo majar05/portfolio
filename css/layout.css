@@ -101,9 +101,9 @@ body {
 }
 
 .hero .ascii--tl   { top: 3rem; left: -2rem; width: min(70vw, 520px); height: min(80vw, 560px); }
-.hero .ascii--br   { right: -2rem; bottom: 0; width: min(70vw, 520px); height: min(80vw, 520px); }
+.hero .ascii--br   { right: -2rem; bottom: 0; width: min(70vw, 460px); height: min(60vw, 420px); }
 .hero .ascii--stars { inset: 0; width: 100%; height: 100%; }
-.hero .ascii--bow  { display: none; }
+.hero .ascii--flower { display: none; }
 
 @media (min-width: 64em) {
   .hero {
@@ -151,13 +151,19 @@ body {
     bottom: 5vh;
   }
 
-  .hero .ascii--bow {
+  /* top-left curls stop above the intro text, so it stays easy to read */
+  .hero .ascii--tl { height: 42vh; }
+
+  /* the flower fills the empty space between the strip and the right edge */
+  .hero .ascii--flower {
     display: block;
-    top: 8vh;
-    right: 24vw;
-    width: 190px;
-    height: 160px;
+    top: 27vh;
+    right: 21vw;
+    width: min(19vw, 300px);
+    height: 38vh;
   }
+
+  .hero .ascii--br { width: min(30vw, 440px); height: 46vh; }
 }
 
 /* ---------- Ribbons (marquee) ---------- */
@@ -201,13 +207,8 @@ body {
   height: 78px;
 }
 
-.about .ascii--vine {
-  right: 0;
-  top: 18%;
-  width: 150px;
-  height: 70%;
-  opacity: 0.9;
-}
+.about .ascii--vine,
+.about .ascii--flow { display: none; } /* phones: no room beside the text */
 
 @media (min-width: 64em) {
   .about__inner {
@@ -220,7 +221,21 @@ body {
   .about__text          { grid-column: 6 / 11; }
   .about__tags          { grid-column: 1 / 6; grid-row: 3; align-self: start; }
   .about__cta           { grid-column: 6 / 11; }
-  .about .ascii--vine   { width: 240px; right: 1vw; }
+  .about .ascii--vine {
+    display: block;
+    right: 1vw;
+    top: 18%;
+    width: 200px;
+    height: 70%;
+  }
+  /* skin-like lines in the empty corner under the word bubbles */
+  .about .ascii--flow {
+    display: block;
+    left: 0;
+    bottom: 0;
+    width: 40vw;
+    height: 46%;
+  }
 }
 
 /* ---------- Contact ---------- */
@@ -239,12 +254,14 @@ body {
   z-index: 1;
 }
 
-.contact .ascii--bow {
-  top: 50%;
-  left: 50%;
-  width: min(96vw, 820px);
-  height: min(80vw, 680px);
-  transform: translate(-50%, -50%);
+/* skin-like lines around the edges; the middle, where the text is,
+   is faded out with a mask so nothing sits behind the words */
+.contact .ascii--flow {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 55%, #000 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 55%, #000 100%);
 }
 
 .contact .ascii--stars {
@@ -302,6 +319,21 @@ body {
   bottom: 2rem;
   width: min(60vw, 420px);
   height: min(70vw, 460px);
+}
+
+/* phones have no empty corners, so these pieces end up behind
+   headings: make them half as strong there */
+@media (max-width: 39.99em) {
+  .page .ascii--tr,
+  .page .ascii--mid { opacity: 0.5; }
+}
+
+/* skin-like lines halfway down the page, on the right */
+.page .ascii--mid {
+  top: 38%;
+  right: -1rem;
+  width: min(45vw, 520px);
+  height: min(60vw, 560px);
 }
 
 .page .ascii--stars {

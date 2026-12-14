@@ -48,7 +48,8 @@
 
   <main id="main" class="page">
     <div class="ascii ascii--stars" data-art="stars" data-seed="17"></div>
-    <div class="ascii ascii--tr" data-art="bow" data-tone="pink" data-float></div>
+    <div class="ascii ascii--tr" data-art="flower" data-seed="11" data-float></div>
+    <div class="ascii ascii--mid" data-art="flow" data-seed="5" data-tone="soft" data-parallax="-8"></div>
     <div class="ascii ascii--bl" data-art="flourish" data-seed="8" data-flip="y" data-parallax="10"></div>
 
     <section class="page-head">
@@ -57,7 +58,6 @@
       <p class="page-head__lead" data-split="lines">Everything so far, printed on thin paper.</p>
     </section>
 
-    <!-- EDIT ME: replace everything in [square brackets] -->
     <div class="receipt-wrap">
       <div class="receipt-paper">
         <article class="receipt" aria-label="Curriculum vitae of Maja Rytkowska">
@@ -71,38 +71,48 @@
           <h3 class="receipt__h">education</h3>
           <dl>
             <div class="receipt__row">
-              <dt>[2024] – now</dt>
-              <dd>B.A. Creative Industries Management<span>SRH University Berlin</span></dd>
+              <dt>2025 – now</dt>
+              <dd>BA Creative Industries Management<span>SRH University Berlin</span></dd>
             </div>
             <div class="receipt__row">
-              <dt>[year]</dt>
-              <dd>[School / diploma]<span>[City]</span></dd>
+              <dt>2020 – 2025</dt>
+              <dd>International Baccalaureate Diploma Programme (IBDP)<span>II Liceum Ogólnokształcące imienia Romualda Traugutta, Częstochowa, Poland</span></dd>
             </div>
           </dl>
 
-          <h3 class="receipt__h">experience</h3>
+          <h3 class="receipt__h">activities</h3>
           <dl>
             <div class="receipt__row">
-              <dt>[year]</dt>
-              <dd>[Role]<span>[Company / project]</span></dd>
+              <dt>12+ years</dt>
+              <dd>Jazz and contemporary dance</dd>
             </div>
             <div class="receipt__row">
-              <dt>[year]</dt>
-              <dd>[Role]<span>[Company / project]</span></dd>
+              <dt>Grades 1–8</dt>
+              <dd>Drama club (acting and stage performance)</dd>
             </div>
           </dl>
 
           <h3 class="receipt__h">skills</h3>
-          <dl>
-            <div class="receipt__row"><dt>[skill]</dt><dd>✦✦✦✦✧</dd></div>
-            <div class="receipt__row"><dt>[skill]</dt><dd>✦✦✦✧✧</dd></div>
-            <div class="receipt__row"><dt>[tool]</dt><dd>✦✦✦✦✦</dd></div>
-          </dl>
+          <ul class="receipt__list">
+            <li>Marketing &amp; audience research</li>
+            <li>Concept development &amp; storytelling</li>
+            <li>Creative direction &amp; mood boarding</li>
+            <li>Presentation &amp; pitching</li>
+            <li>Intercultural communication</li>
+            <li>Teamwork &amp; collaboration</li>
+          </ul>
+
+          <h3 class="receipt__h">tools</h3>
+          <ul class="receipt__list">
+            <li>VS Code, GitHub, Miro, AI tools</li>
+          </ul>
 
           <h3 class="receipt__h">languages</h3>
           <dl>
-            <div class="receipt__row"><dt>[language]</dt><dd>[level]</dd></div>
-            <div class="receipt__row"><dt>[language]</dt><dd>[level]</dd></div>
+            <div class="receipt__row"><dt>Polish</dt><dd>native</dd></div>
+            <div class="receipt__row"><dt>English</dt><dd>C2</dd></div>
+            <div class="receipt__row"><dt>French</dt><dd>A2</dd></div>
+            <div class="receipt__row"><dt>German</dt><dd>A1</dd></div>
           </dl>
 
           <p class="receipt__total"><span>total</span><span>curiosity ∞</span></p>
@@ -114,8 +124,10 @@
         </article>
       </div>
 
-      <!-- Put your CV in assets/cv/cv.pdf for this button to work -->
-      <a class="btn" href="assets/cv/cv.pdf" download>download cv (pdf) <span class="btn__star">✦</span></a>
+      <!-- Download button: hidden until there is a real CV file.
+           To show it: put your CV in assets/cv/cv.pdf, then remove the
+           <!- - at the start and - -> at the end of the line below. -->
+      <!-- <a class="btn" href="assets/cv/cv.pdf" download>download cv (pdf) <span class="btn__star">✦</span></a> -->
     </div>
   </main>
 
