@@ -1,11 +1,12 @@
 /* ==========================================================
    main.js: motion & interaction (uses GSAP when it loaded)
    1. Setup               6. Scroll animations
-   2. Page curtain        7. Ribbons (marquee)
+   2. Page curtain        7. Ribbon (marquee)
    3. Star cursor         8. Hover extras
-   4. Intro countdown     9. Copy email
-   5. Photo strip        10. Footer year
+   5. Photo strip         9. Copy email
+                         10. Footer year
                          11. Project sheets (pop-ups)
+                         12. Slideshow
    ========================================================== */
 
 (function () {
@@ -121,24 +122,6 @@
   }
 
 
-  /* ---------- 4. Intro countdown (home, once per visit) ---------- */
-  var intro = document.querySelector('.intro');
-  var introPlaying = html.classList.contains('show-intro') && intro;
-
-  function endIntro() {
-    html.classList.remove('show-intro');
-    if (intro) intro.remove();
-  }
-
-  if (introPlaying) {
-    store('intro', '1');
-    if (!hasGsap || reduceMotion) {
-      endIntro();
-      introPlaying = false;
-    }
-  }
-
-
   /* ---------- 5. Photo strip ---------- */
   var booth = document.querySelector('.booth');
 
@@ -152,11 +135,13 @@
     // a slow, floaty sway, like paper hanging on a ribbon
     gsap.fromTo(sway, { rotation: -3 }, { rotation: 2, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
+    // a slow, soft swing: it speeds up gently and slows down gently,
+    // with no bounce, and goes back exactly the same way
     function swing(on) {
       gsap.to(tilt, {
         rotation: on ? 40 : 0,
-        duration: on ? 1.3 : 1.5,
-        ease: on ? 'elastic.out(1, 0.42)' : 'elastic.out(1, 0.5)',
+        duration: 1.6,
+        ease: 'sine.inOut',
         overwrite: true
       });
     }
@@ -187,31 +172,6 @@
     });
     tl.from('.hero__meta, .hero__intro, .hero__scroll', { y: 24, opacity: 0, rotation: 2, stagger: 0.1, duration: 0.8, ease: 'power3.out' }, 0.9);
   }
-
-  function playIntro() {
-    var words = intro.querySelectorAll('.intro__word');
-    var flash = intro.querySelector('.intro__flash');
-    intro.style.animation = 'none'; // GSAP is in charge, no failsafe needed
-
-    var tl = gsap.timeline({ onComplete: endIntro });
-    words.forEach(function (w, i) {
-      var last = i === words.length - 1;
-      tl.fromTo(w, { opacity: 0, scale: 0.4, rotation: gsap.utils.random(-25, 25) },
-        { opacity: 1, scale: 1, rotation: gsap.utils.random(-6, 6), duration: 0.35, ease: 'back.out(3)' });
-      tl.to(w, { opacity: 0, scale: last ? 1.3 : 1.6, duration: 0.25, ease: 'power2.in' }, '+=' + (last ? 0.35 : 0.22));
-    });
-    tl.to(flash, { opacity: 1, duration: 0.07 });
-    tl.set(intro, { backgroundColor: 'transparent' });
-    tl.set(intro.querySelectorAll(':scope > :not(.intro__flash)'), { autoAlpha: 0 });
-    tl.add(function () { heroEntrance(0); });
-    tl.to(flash, { opacity: 0, duration: 0.7, ease: 'power2.out' });
-
-    // click or a key skips the countdown
-    function skip() { if (tl.progress() < 0.75) tl.progress(0.75); }
-    intro.addEventListener('click', skip);
-    window.addEventListener('keydown', skip, { once: true });
-  }
-
 
   /* ---------- 6. Scroll animations ---------- */
   function scrollAnimations() {
@@ -321,7 +281,7 @@
   }
 
 
-  /* ---------- 7. Ribbons (marquee): speed up while scrolling ---------- */
+  /* ---------- 7. Ribbon (marquee): speed up while scrolling ---------- */
   function ribbons() {
     if (!hasGsap || reduceMotion) return;
     var tweens = [];
@@ -341,8 +301,7 @@
       }
     });
 
-    // the pink ribbon flutters gently, like fabric
-    gsap.to('.ribbon--pink', { rotation: -2.5, y: 6, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    // the ribbon flutters gently, like fabric
     gsap.to('.ribbon--line', { rotation: 4.2, y: -5, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   }
 
@@ -404,6 +363,13 @@
     // the star cursor must live inside the dialog, or it would hide behind it
     if (sheetCursor) dialog.appendChild(sheetCursor);
     history.replaceState(null, '', '#' + dialog.id); // a link straight to this project
+    // a video in the pop-up plays by itself (muted, on repeat) while it is open.
+    // If the visitor prefers less motion, they get play controls instead.
+    var video = dialog.querySelector('video');
+    if (video) {
+      if (reduceMotion) video.controls = true;
+      else video.play().catch(function () { video.controls = true; });
+    }
     if (hasGsap && !reduceMotion) {
       var paper = dialog.querySelector('.sheet__paper');
       gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: 0.3 });
@@ -411,7 +377,7 @@
       gsap.fromTo(paper,
         { yPercent: -18, rotation: -7, clipPath: 'inset(0 0 100% 0)' },
         { yPercent: 0, rotation: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: 'expo.out' });
-      gsap.from(dialog.querySelectorAll('.label, .sheet__title, .sheet__media, .sheet__text > *'),
+      gsap.from(dialog.querySelectorAll('.label, .sheet__title, .sheet__media, .slideshow, .sheet__credit, .sheet__text > *'),
         { y: 30, opacity: 0, rotation: 2, duration: 0.7, ease: 'power3.out', stagger: 0.06, delay: 0.15 });
     }
   }
@@ -421,6 +387,8 @@
     var finish = function () {
       dialog.classList.remove('is-closing');
       dialog.close();
+      var video = dialog.querySelector('video');
+      if (video) video.pause();
       if (sheetCursor) document.body.appendChild(sheetCursor);
       history.replaceState(null, '', location.pathname + location.search);
     };
@@ -459,15 +427,62 @@
   }
 
 
-  /* ---------- 10. Footer year (sections 10 and 11 run on every page) ---------- */
+  /* ---------- 12. Slideshow (Burning Man pop-up) ----------
+     The slides sit in one row that scrolls sideways. A swipe on a
+     phone simply scrolls it. The arrows scroll it by one slide width,
+     and the counter works out which slide is showing. */
+  document.querySelectorAll('[data-slideshow]').forEach(function (show) {
+    var track = show.querySelector('.slideshow__track');
+    var prev = show.querySelector('[data-prev]');
+    var next = show.querySelector('[data-next]');
+    var current = show.querySelector('[data-current]');
+    var total = track.children.length;
+
+    // which slide is showing: how far it has scrolled ÷ the width of one slide
+    // (while the pop-up is closed the width is 0, so we say slide 1)
+    function index() {
+      if (!track.clientWidth) return 0;
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    function go(step) {
+      var to = Math.min(Math.max(index() + step, 0), total - 1);
+      track.scrollTo({ left: to * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    // load a slide's picture: copy data-src into src
+    function load(n) {
+      var img = track.children[n];
+      if (img && img.dataset.src) {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      }
+    }
+
+    function update() {
+      var i = index();
+      current.textContent = i + 1;
+      // the slide you see, plus the ones before and after it
+      load(i - 1); load(i); load(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === total - 1;
+    }
+
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    update();
+  });
+
+
+  /* ---------- 10. Footer year (sections 10 to 12 run on every page) ---------- */
   document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
 
   /* ---------- Start ---------- */
   fontsReady.then(function () {
     setupBooth();
-    if (introPlaying) playIntro();
-    else heroEntrance(html.classList.contains('is-arriving') ? 0.5 : 0.1);
+    heroEntrance(html.classList.contains('is-arriving') ? 0.5 : 0.1);
     scrollAnimations();
     ribbons();
     hovers();

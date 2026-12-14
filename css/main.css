@@ -5,7 +5,7 @@
    1. Base & type          6. Contact & stickers
    2. Links & buttons      7. Projects (film frames)
    3. Header & footer      8. CV (receipt)
-   4. Hero & photo strip   9. Cursor, intro, curtain
+   4. Hero & photo strip   9. Cursor, curtain
    5. Ribbons & about     10. Reduced motion
    ========================================================== */
 
@@ -265,6 +265,16 @@ h1, h2, h3,
 @media (min-width: 64em) {
   .hero__first,
   .hero__last { font-size: clamp(6rem, 1rem + 11.5vw, 14rem); }
+
+  /* "rytkowska" is about 5.2 times as wide as its font size. It must fit
+     in the space between the photo strip and the right edge, with a gap,
+     so the strip never covers it. */
+  .hero__last {
+    font-size: min(
+      clamp(6rem, 1rem + 11.5vw, 14rem),
+      (50vw - var(--page-pad) - var(--strip-w) / 2 - 2.5rem) / 5.2
+    );
+  }
 }
 
 .hero__meta,
@@ -301,7 +311,7 @@ h1, h2, h3,
 .booth__tilt {
   position: relative;
   transform-origin: 50% 45%;
-  transition: rotate 0.9s var(--ease-spring);
+  transition: rotate 1.6s var(--ease-soft); /* same soft speed there and back */
 }
 
 /* Without GSAP, CSS still does the swing */
@@ -356,12 +366,13 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
   color: var(--color-muted);
 }
 
+/* small bow, pinned low so it sits over the top of the first photo */
 .booth__bow {
   z-index: 2;
-  top: calc(var(--w) * -0.6);
+  top: calc(var(--w) * -0.2);
   left: 50%;
-  width: calc(var(--w) * 1.05);
-  height: calc(var(--w) * 0.8);
+  width: calc(var(--w) * 0.7);
+  height: calc(var(--w) * 0.53);
   translate: -50% 0;
 }
 
@@ -389,30 +400,6 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
   translate: 0 -50%;
 }
 
-.ribbon--pink {
-  rotate: -4deg;
-  padding-block: 0.5em;
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 1rem + 3vw, 3.4rem);
-  line-height: 1.1;
-  text-transform: lowercase;
-  color: var(--color-red);
-  background: var(--color-pink);
-}
-
-/* stitches along the ribbon edges */
-.ribbon--pink::before,
-.ribbon--pink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 2px dashed rgb(200 16 46 / 0.35);
-}
-
-.ribbon--pink::before { top: 6px; }
-.ribbon--pink::after  { bottom: 6px; }
-
 .ribbon--line {
   rotate: 3deg;
   padding-block: 0.6em;
@@ -433,11 +420,8 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
   padding-left: 1.2em;
 }
 
-.ribbon--pink .ribbon__item i { color: #fff; }
-
 /* CSS fallback marquee if GSAP doesn't load */
 html:not(.gsap) .ribbon__track { animation: marquee 40s linear infinite; }
-html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
@@ -659,7 +643,7 @@ html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
 .frame__open:focus-visible { outline: none; }
 .frame:has(.frame__open:focus-visible) { outline: 2px dashed var(--color-red); outline-offset: 6px; }
 
-/* A real project picture (when you add one) fills the frame */
+/* The project picture fills the frame */
 .frame__img {
   position: absolute;
   inset: 0;
@@ -704,36 +688,6 @@ html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
   background: #fff;
 }
 
-.frame__window .ascii {
-  inset: 6%;
-  width: 88%;
-  height: 88%;
-}
-
-.frame__no,
-.frame__status {
-  position: absolute;
-  z-index: 2;
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.frame__no     { top: 0.6rem; left: 0.8rem; color: var(--color-red); }
-.frame__status { right: 0.8rem; bottom: 0.6rem; color: var(--color-muted); }
-
-.frame__status::after {
-  content: "";
-  animation: dots 1.6s steps(4) infinite;
-}
-
-@keyframes dots {
-  0%   { content: ""; }
-  25%  { content: "."; }
-  50%  { content: ".."; }
-  75%  { content: "..."; }
-}
-
 .frame__body {
   display: grid;
   gap: 0.4rem;
@@ -746,31 +700,9 @@ html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
 
 .frame:hover .frame__title { color: var(--color-red); }
 
-.frame__meta {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-muted);
-}
-
-.frame__desc {
-  font-size: var(--text-sm);
-  max-width: 32rem;
-  color: var(--color-muted);
-}
-
-.frame__desc::after {
-  content: "  ↗ open";
-  color: var(--color-red);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.frame:hover .frame__desc::after { opacity: 1; }
-
 /* ---------- Project sheet: the pop-up (a <dialog>) ---------- */
 .sheet {
-  width: min(100% - 2rem, 46rem);
+  width: min(100% - 2rem, 58rem);
   max-width: none;
   max-height: none;
   margin: auto;
@@ -788,6 +720,7 @@ html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
 .sheet__paper {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the slideshow scroll inside */
   gap: var(--space-md);
   max-height: calc(100svh - 3rem);
   overflow-y: auto;
@@ -828,26 +761,97 @@ html:not(.gsap) .ribbon--line .ribbon__track { animation-direction: reverse; }
 
 .sheet__media {
   position: relative;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #f4efef;
 }
 
-.sheet__media .ascii {
-  inset: 6%;
-  width: 88%;
-  height: 88%;
+/* pictures and video keep their own shape, nothing is cut off */
+.sheet__media img,
+.sheet__media video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.sheet__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.sheet__figure {
+  display: grid;
+  gap: 0.5rem;
 }
+
+/* small grey credit line under the mood board */
+.sheet__credit {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* ---------- Slideshow (Burning Man) ----------
+   A row of slides that scrolls sideways. scroll-snap makes it
+   always stop exactly on one slide, after a swipe too. */
+.slideshow {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.slideshow__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* hide the scrollbar, the arrows do its job */
+  background: #f4efef;
+}
+
+.slideshow__track::-webkit-scrollbar { display: none; }
+
+.slideshow__track:focus-visible {
+  outline: 2px dashed var(--color-red);
+  outline-offset: 4px;
+}
+
+.slideshow__track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 910;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+
+.slideshow__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.slideshow__count {
+  min-width: 5ch;
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.slideshow__arrow {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: var(--text-sm);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.slideshow__arrow:hover:not(:disabled) {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: #fff;
+}
+
+.slideshow__arrow:disabled { opacity: 0.3; }
 
 .sheet__text {
   display: grid;
   gap: var(--space-md);
+  max-width: 42rem;
   font-size: var(--text-lg);
   font-weight: 300;
   line-height: 1.55;
@@ -1027,98 +1031,6 @@ html:has(.sheet[open]) { overflow: hidden; }
   will-change: transform, opacity;
 }
 
-/* Intro: the photo-booth countdown (home page, once per visit) */
-.intro { display: none; }
-
-.show-intro .intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: var(--color-pink);
-  /* safety net: never block the page, even if scripts fail */
-  animation: intro-failsafe 0.01s 7s forwards;
-}
-
-@keyframes intro-failsafe {
-  to { visibility: hidden; opacity: 0; }
-}
-
-.intro__top,
-.intro__skip,
-.intro__rec {
-  position: absolute;
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-red);
-}
-
-.intro__top  { top: 1.4rem; left: var(--page-pad); }
-.intro__rec  { top: 1.4rem; right: var(--page-pad); }
-.intro__skip { bottom: 4.5rem; left: 50%; translate: -50% 0; color: var(--color-ink); opacity: 0.6; }
-
-.intro__rec::before {
-  content: "●";
-  margin-right: 0.4em;
-  animation: blink 1s steps(2) infinite;
-}
-
-@keyframes blink { 50% { opacity: 0; } }
-
-/* viewfinder corners */
-.intro__frame {
-  position: absolute;
-  inset: 18vh 14vw;
-  --c: var(--color-red);
-  background:
-    linear-gradient(var(--c) 0 0) top left / 28px 2px,
-    linear-gradient(var(--c) 0 0) top left / 2px 28px,
-    linear-gradient(var(--c) 0 0) top right / 28px 2px,
-    linear-gradient(var(--c) 0 0) top right / 2px 28px,
-    linear-gradient(var(--c) 0 0) bottom left / 28px 2px,
-    linear-gradient(var(--c) 0 0) bottom left / 2px 28px,
-    linear-gradient(var(--c) 0 0) bottom right / 28px 2px,
-    linear-gradient(var(--c) 0 0) bottom right / 2px 28px;
-  background-repeat: no-repeat;
-}
-
-.intro__stage {
-  display: grid;
-  place-items: center;
-}
-
-.intro__word {
-  grid-area: 1 / 1;
-  font-family: var(--font-display);
-  font-size: clamp(9rem, 34vw, 24rem);
-  line-height: 1;
-  color: var(--color-red);
-  opacity: 0;
-}
-
-.intro__word--smile {
-  font-size: clamp(4rem, 17vw, 12rem);
-}
-
-.intro .ascii--lace {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 80px;
-  rotate: 180deg;
-}
-
-.intro__flash {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* Curtain: pleated ballerina-pink fabric with a lace hem.
    Drops down when you leave a page, lifts on the next one. */
 .curtain {
@@ -1170,7 +1082,6 @@ html:has(.sheet[open]) { overflow: hidden; }
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
   .curtain,
-  .intro,
   .sparkle { display: none !important; }
 
   .booth__tilt { transition: none; }

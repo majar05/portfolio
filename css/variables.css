@@ -45,6 +45,7 @@
 
   /* ---------- Motion ---------- */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.55, 1); /* slow start, slow end, no overshoot */
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 
   /* Breakpoints (reference only; written out in the media queries):

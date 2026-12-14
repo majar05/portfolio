@@ -14,14 +14,13 @@
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- Runs first: decides if the intro or the page curtain should show -->
+  <!-- Runs first: decides if the page curtain should show -->
   <script>
     (function (h) {
       h.classList.add('js');
       var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       try {
-        if (!rm && h.dataset.page === 'home' && !sessionStorage.getItem('intro')) h.classList.add('show-intro');
-        else if (!rm && sessionStorage.getItem('curtain')) h.classList.add('is-arriving');
+        if (!rm && sessionStorage.getItem('curtain')) h.classList.add('is-arriving');
         sessionStorage.removeItem('curtain');
       } catch (e) {}
     })(document.documentElement);
@@ -41,22 +40,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Intro: photo-booth countdown (first visit only) -->
-  <div class="intro" aria-hidden="true">
-    <div class="intro__frame"></div>
-    <p class="intro__top">✦ photo booth ✦ 4 poses</p>
-    <p class="intro__rec">rec</p>
-    <div class="intro__stage">
-      <span class="intro__word">3</span>
-      <span class="intro__word">2</span>
-      <span class="intro__word">1</span>
-      <span class="intro__word intro__word--smile">smile!</span>
-    </div>
-    <p class="intro__skip">click to skip</p>
-    <div class="ascii ascii--lace" data-art="lace" data-tone="red" data-still></div>
-    <div class="intro__flash"></div>
-  </div>
 
   <!-- Curtain for page transitions -->
   <div class="curtain" aria-hidden="true"><span class="curtain__label">✦ one moment ✦</span></div>
@@ -114,17 +97,11 @@
     </section>
 
     <!-- ============ RIBBONS (marquee) ============ -->
-    <div class="ribbons" aria-label="Things I love: creative industries, photo booths, independent magazines, lace and ribbons, Berlin">
+    <div class="ribbons" aria-label="Things I love: intimate, visceral, unfiltered, archive, print, image, music, people">
       <div class="ribbon ribbon--line" aria-hidden="true">
         <div class="ribbon__track">
           <span class="ribbon__item">intimate<i>✦</i></span><span class="ribbon__item">visceral<i>✦</i></span><span class="ribbon__item">unfiltered<i>✦</i></span><span class="ribbon__item">archive<i>✦</i></span><span class="ribbon__item">print<i>✦</i></span><span class="ribbon__item">image<i>✦</i></span><span class="ribbon__item">music<i>✦</i></span><span class="ribbon__item">people<i>✦</i></span>
           <span class="ribbon__item">intimate<i>✦</i></span><span class="ribbon__item">visceral<i>✦</i></span><span class="ribbon__item">unfiltered<i>✦</i></span><span class="ribbon__item">archive<i>✦</i></span><span class="ribbon__item">print<i>✦</i></span><span class="ribbon__item">image<i>✦</i></span><span class="ribbon__item">music<i>✦</i></span><span class="ribbon__item">people<i>✦</i></span>
-        </div>
-      </div>
-      <div class="ribbon ribbon--pink" aria-hidden="true">
-        <div class="ribbon__track">
-          <span class="ribbon__item">creative industries<i>✦</i></span><span class="ribbon__item">photo booths<i>✦</i></span><span class="ribbon__item">indie magazines<i>✦</i></span><span class="ribbon__item">lace &amp; ribbons<i>✦</i></span><span class="ribbon__item">berlin<i>✦</i></span><span class="ribbon__item">girlhood<i>✦</i></span>
-          <span class="ribbon__item">creative industries<i>✦</i></span><span class="ribbon__item">photo booths<i>✦</i></span><span class="ribbon__item">indie magazines<i>✦</i></span><span class="ribbon__item">lace &amp; ribbons<i>✦</i></span><span class="ribbon__item">berlin<i>✦</i></span><span class="ribbon__item">girlhood<i>✦</i></span>
         </div>
       </div>
     </div>
@@ -137,23 +114,16 @@
       <div class="about__inner wrap">
         <p class="label" data-scramble>(01) about me</p>
 
-        <h2 class="about__title" id="about-title" data-split="chars">soft, raw <em>&amp;</em> a little bit <span class="pink">unfiltered</span></h2>
+        <h2 class="about__title" id="about-title" data-split="chars">into the <span class="pink">flesh</span></h2>
 
         <div class="about__text" data-split="lines">
-          <!-- EDIT ME: rewrite this in your own words -->
-          <p>I'm <strong>Maja Rytkowska</strong>, a Creative Industries Management student at SRH University Berlin.</p>
-          <p>I'm drawn to the soft, imperfect side of culture: independent magazines, photo booths, lace, frilly dresses and the quiet connection between women. I want to understand how ideas like these become brands, events and things people can hold.</p>
+          <p>Hi, I'm <strong>Maja Rytkowska</strong>, a Creative Industries Management student at SRH University Berlin. Somewhere between creative and strategic, I'm drawn to things that feel honest: unfiltered photos, handwritten notes, people being a little too real. I want to help make culture that feels like that.</p>
         </div>
 
         <ul class="about__tags" data-pop>
-          <li class="tag">creative industries</li>
-          <li class="tag">SRH berlin</li>
-          <li class="tag">indie print</li>
-          <li class="tag">photo booths</li>
-          <li class="tag">lace &gt; logos</li>
-          <li class="tag">brand stuff</li>
-          <li class="tag">tiktok brain</li>
-          <li class="tag">womanhood</li>
+          <li class="tag">raw</li>
+          <li class="tag">tender</li>
+          <li class="tag">unfiltered</li>
         </ul>
 
         <p class="about__cta"><a class="btn" href="cv.html">read my cv <span class="btn__star">✦</span></a></p>
@@ -166,7 +136,7 @@
       <div class="ascii ascii--bow" data-art="bow" data-tone="soft"></div>
 
       <p class="label" data-scramble>(02) contact</p>
-      <h2 class="contact__title" id="contact-title" data-split="chars">say cheese!</h2>
+      <h2 class="contact__title" id="contact-title" data-split="chars">say hi!</h2>
       <p class="contact__lead">Want to make something together, or just say hi? Slide into my inbox ↓</p>
 
       <div class="contact__mail">

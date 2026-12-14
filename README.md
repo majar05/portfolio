@@ -35,7 +35,7 @@ womanhood and connection between women, a bit vintage and imperfect, not polishe
 
 | Page | What is on it |
 |------|---------------|
-| `index.html` | Home: intro countdown, my name with the photo strip, ribbon ticker, About, Contact |
+| `index.html` | Home: my name with the photo strip, ribbon ticker, About, Contact |
 | `projects.html` | "The darkroom": 3 projects as film frames. Clicking one opens a pop-up sheet |
 | `cv.html` | "The receipt": my CV, printed like a photo-booth receipt |
 | `impressum.html` | Legal notice (required in Germany) |
@@ -53,7 +53,7 @@ portfolio/
 │   ├── layout.css      Where things sit; mobile first, bigger screens from 640px and 1024px
 │   └── reset.css       Makes all browsers start from the same defaults
 ├── js/
-│   ├── main.js         Cursor, intro, page curtain, scroll animations, project pop-ups
+│   ├── main.js         Cursor, page curtain, scroll animations, project pop-ups, slideshow
 │   ├── ascii.js        Draws the ASCII art (bows, lace, flourishes, stars)
 │   └── vendor/         GSAP animation library (stored locally, not from a CDN)
 └── assets/
@@ -108,8 +108,8 @@ ASCII art: `<div class="ascii" data-art="bow" data-tone="pink"></div>`
 
 - **No Google Fonts, no CDN.** Fonts are in `assets/fonts/` and loaded by `css/fonts.css`;
   GSAP is in `js/vendor/`. A visitor's browser only talks to GitHub Pages, which hosts the site.
-- **No cookies, no tracking.** Only two small notes in the browser's session storage
-  (so the intro plays once and the curtain knows to open). They're deleted when the tab closes.
+- **No cookies, no tracking.** Only one small note in the browser's session storage
+  (so the curtain knows to open). It's deleted when the tab closes.
 - **Accessibility:** a "skip to content" link, one main heading per page, alt texts on photos,
   visible focus outlines, the pop-ups work with the keyboard (Escape closes them),
   and "reduce motion" turns off the big animations.

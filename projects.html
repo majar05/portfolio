@@ -60,12 +60,10 @@
     <!-- ======================================================
          THE PROJECTS
          Each project has two parts:
-           1. a card  (<article class="frame">)  = what you see on the page
-           2. a sheet (<dialog class="sheet">)   = the pop-up that opens on click
-         To add a real picture: put it in assets/images/projects/,
-         delete the line with class="ascii", and remove the comment
-         marks (the less-than-exclamation-dash-dash at the start and
-         dash-dash-greater-than at the end) around the img line below it.
+           1. a card  (<article class="frame">)  = a picture and a title
+           2. a sheet (<dialog class="sheet">)   = the pop-up that opens on click,
+                                                   with the description and media
+         All project pictures and videos live in assets/projects/.
          ====================================================== -->
     <ol class="sheet-list" aria-label="Projects">
 
@@ -74,16 +72,11 @@
         <article class="frame">
           <div class="frame__film">
             <div class="frame__window">
-              <span class="frame__no">01 ▸</span>
-              <div class="ascii" data-art="word" data-text="luma"></div>
-              <!-- <img class="frame__img" src="assets/images/projects/lumaset.jpg" alt="DESCRIBE THE PICTURE"> -->
-              <span class="frame__status">developing</span>
+              <img class="frame__img" src="assets/projects/lumaset-poster.jpg" alt="" width="1440" height="900" loading="lazy">
             </div>
           </div>
           <div class="frame__body">
-            <p class="frame__meta">project 01</p>
             <h2 class="frame__title"><button class="frame__open" type="button" data-open="lumaset" aria-haspopup="dialog">LumaSet</button></h2>
-            <p class="frame__desc">(description coming soon)</p>
           </div>
         </article>
 
@@ -93,11 +86,14 @@
             <p class="label">project 01</p>
             <h2 class="sheet__title" id="lumaset-title">LumaSet</h2>
             <div class="sheet__media">
-              <div class="ascii" data-art="word" data-text="luma"></div>
-              <!-- <img src="assets/images/projects/lumaset.jpg" alt="DESCRIBE THE PICTURE"> -->
+              <!-- The video starts by itself when the pop-up opens (see main.js, section 11).
+                   muted + playsinline are needed so phones allow it to play on its own. -->
+              <video src="assets/projects/lumaset.mp4" poster="assets/projects/lumaset-poster.jpg"
+                     width="1440" height="900" muted loop playsinline preload="none"
+                     aria-label="Screen recording of the LumaSet web app"></video>
             </div>
             <div class="sheet__text">
-              <p>(description coming soon)</p>
+              <p>A group project for my Digital Media Technology class. Photography has long been built around lighter skin, from how film was calibrated to how cameras read light. We designed LumaSet, a web app with filter and lighting adjustments that work for every skin tone, so art photography can see everyone properly.</p>
             </div>
           </div>
         </dialog>
@@ -108,16 +104,11 @@
         <article class="frame">
           <div class="frame__film">
             <div class="frame__window">
-              <span class="frame__no">02 ▸</span>
-              <div class="ascii" data-art="flourish" data-seed="44"></div>
-              <!-- <img class="frame__img" src="assets/images/projects/burning-man.jpg" alt="DESCRIBE THE PICTURE"> -->
-              <span class="frame__status">developing</span>
+              <img class="frame__img" src="assets/projects/burningman/slide-01.jpg" alt="" width="1600" height="910" loading="lazy">
             </div>
           </div>
           <div class="frame__body">
-            <p class="frame__meta">project 02</p>
             <h2 class="frame__title"><button class="frame__open" type="button" data-open="burning-man" aria-haspopup="dialog">The Burning Man Legacy Fund</button></h2>
-            <p class="frame__desc">(description coming soon)</p>
           </div>
         </article>
 
@@ -126,12 +117,51 @@
             <button class="sheet__close" type="button" data-close>close ✕</button>
             <p class="label">project 02</p>
             <h2 class="sheet__title" id="burning-man-title">The Burning Man Legacy Fund</h2>
-            <div class="sheet__media">
-              <div class="ascii" data-art="flourish" data-seed="44"></div>
-              <!-- <img src="assets/images/projects/burning-man.jpg" alt="DESCRIBE THE PICTURE"> -->
+
+            <!-- Slideshow: all 27 slides sit side by side in one row, and you
+                 see one at a time. Swiping on a phone just scrolls the row.
+                 Slides 2 to 27 have data-src instead of src, so they don't
+                 download yet: main.js (section 12) loads a slide only when
+                 you get close to it. The arrows and counter are there too. -->
+            <div class="slideshow" data-slideshow>
+              <div class="slideshow__track" tabindex="0" aria-label="Presentation slides. Use the arrow keys or swipe to move.">
+                <img src="assets/projects/burningman/slide-01.jpg" alt="Slide 1 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-02.jpg" alt="Slide 2 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-03.jpg" alt="Slide 3 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-04.jpg" alt="Slide 4 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-05.jpg" alt="Slide 5 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-06.jpg" alt="Slide 6 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-07.jpg" alt="Slide 7 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-08.jpg" alt="Slide 8 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-09.jpg" alt="Slide 9 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-10.jpg" alt="Slide 10 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-11.jpg" alt="Slide 11 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-12.jpg" alt="Slide 12 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-13.jpg" alt="Slide 13 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-14.jpg" alt="Slide 14 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-15.jpg" alt="Slide 15 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-16.jpg" alt="Slide 16 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-17.jpg" alt="Slide 17 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-18.jpg" alt="Slide 18 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-19.jpg" alt="Slide 19 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-20.jpg" alt="Slide 20 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-21.jpg" alt="Slide 21 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-22.jpg" alt="Slide 22 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-23.jpg" alt="Slide 23 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-24.jpg" alt="Slide 24 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-25.jpg" alt="Slide 25 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-26.jpg" alt="Slide 26 of 27" width="1600" height="910">
+                <img data-src="assets/projects/burningman/slide-27.jpg" alt="Slide 27 of 27" width="1600" height="910">
+              </div>
+              <div class="slideshow__bar">
+                <button class="slideshow__arrow" type="button" data-prev aria-label="Previous slide">←</button>
+                <p class="slideshow__count" aria-live="polite"><span data-current>1</span> / 27</p>
+                <button class="slideshow__arrow" type="button" data-next aria-label="Next slide">→</button>
+              </div>
             </div>
+
             <div class="sheet__text">
-              <p>(description coming soon)</p>
+              <p>A marketing analysis I made with Mireta Küling for International Entertainment Marketing. We looked at the challenges Burning Man faces (funding, reaching younger people, and the gap between its image and its reality) and built a campaign around what the event is really about: community, belonging and self-discovery.</p>
             </div>
           </div>
         </dialog>
@@ -142,16 +172,11 @@
         <article class="frame">
           <div class="frame__film">
             <div class="frame__window">
-              <span class="frame__no">03 ▸</span>
-              <div class="ascii" data-art="bow" data-tone="pink"></div>
-              <!-- <img class="frame__img" src="assets/images/projects/into-the-flesh.jpg" alt="DESCRIBE THE PICTURE"> -->
-              <span class="frame__status">developing</span>
+              <img class="frame__img" src="assets/projects/intotheflesh/moodboard-1.jpg" alt="" width="2400" height="1439" loading="lazy">
             </div>
           </div>
           <div class="frame__body">
-            <p class="frame__meta">project 03</p>
             <h2 class="frame__title"><button class="frame__open" type="button" data-open="into-the-flesh" aria-haspopup="dialog">Into the Flesh</button></h2>
-            <p class="frame__desc">(description coming soon)</p>
           </div>
         </article>
 
@@ -160,12 +185,14 @@
             <button class="sheet__close" type="button" data-close>close ✕</button>
             <p class="label">project 03</p>
             <h2 class="sheet__title" id="into-the-flesh-title">Into the Flesh</h2>
-            <div class="sheet__media">
-              <div class="ascii" data-art="bow" data-tone="pink"></div>
-              <!-- <img src="assets/images/projects/into-the-flesh.jpg" alt="DESCRIBE THE PICTURE"> -->
-            </div>
+            <figure class="sheet__figure">
+              <div class="sheet__media">
+                <img src="assets/projects/intotheflesh/moodboard-1.jpg" alt="Mood board titled Into the Flesh: a collage of magazine pages, film photos, handwritten notes and quotes, with the words intimate, visceral, unfiltered and a colour study in black, pink, red, beige and grey" width="2400" height="1439" loading="lazy">
+              </div>
+              <figcaption class="sheet__credit">Images collected as inspiration. All rights belong to their creators.</figcaption>
+            </figure>
             <div class="sheet__text">
-              <p>(description coming soon)</p>
+              <p>A mood board I put together from things I find beautiful and inspiring: images that feel raw, tender and unfiltered. It's a collection of what speaks to me, and a picture of the kind of creative work I want to make: honest, close and human.</p>
             </div>
           </div>
         </dialog>

@@ -73,7 +73,7 @@ body {
   z-index: 3;
   --w: clamp(150px, 46vw, 210px);
   width: var(--w);
-  margin-block: calc(var(--w) * 0.45) 0; /* room for the bow */
+  margin-block: calc(var(--w) * 0.3) 0; /* room for the bow */
 }
 
 .hero__meta,
@@ -107,6 +107,7 @@ body {
 
 @media (min-width: 64em) {
   .hero {
+    --strip-w: clamp(140px, 15.5vh, 220px); /* width of the photo strip */
     display: block;
     height: 100svh;
     min-height: 44rem;
@@ -122,7 +123,7 @@ body {
   .hero__last  { right: var(--page-pad); bottom: 7vh; }
 
   .booth {
-    --w: clamp(140px, 15.5vh, 220px);
+    --w: var(--strip-w);
     position: absolute;
     top: 50%;
     left: 50%;
