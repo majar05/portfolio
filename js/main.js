@@ -1,10 +1,9 @@
 /* ==========================================================
    main.js: motion & interaction (uses GSAP when it loaded)
    1. Setup               6. Scroll animations
-   2. Page curtain        7. Ribbon (marquee)
-   3. Star cursor         8. Hover extras
-   5. Photo strip         9. Copy email
-                         10. Footer year
+   2. Page curtain        8. Hover extras
+   3. Star cursor         9. Copy email
+   5. Photo strip        10. Footer year
                          11. Project sheets (pop-ups)
                          12. Slideshow
    ========================================================== */
@@ -281,31 +280,6 @@
   }
 
 
-  /* ---------- 7. Ribbon (marquee): speed up while scrolling ---------- */
-  function ribbons() {
-    if (!hasGsap || reduceMotion) return;
-    var tweens = [];
-    document.querySelectorAll('.ribbon__track').forEach(function (track, i) {
-      var tw = gsap.fromTo(track, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: i % 2 ? 46 : 34, ease: 'none', repeat: -1 });
-      tweens.push(tw);
-    });
-    if (!tweens.length || !window.ScrollTrigger) return;
-
-    window.ScrollTrigger.create({
-      onUpdate: function (self) {
-        var boost = 1 + Math.min(Math.abs(self.getVelocity()) / 250, 6);
-        tweens.forEach(function (tw) {
-          gsap.to(tw, { timeScale: boost, duration: 0.2, overwrite: true });
-          gsap.to(tw, { timeScale: 1, duration: 1.2, delay: 0.2, ease: 'power2.out' });
-        });
-      }
-    });
-
-    // the ribbon flutters gently, like fabric
-    gsap.to('.ribbon--line', { rotation: 4.2, y: -5, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  }
-
-
   /* ---------- 8. Hover extras ---------- */
   function hovers() {
     if (!hasGsap || reduceMotion) return;
@@ -484,7 +458,6 @@
     setupBooth();
     heroEntrance(html.classList.contains('is-arriving') ? 0.5 : 0.1);
     scrollAnimations();
-    ribbons();
     hovers();
   });
 })();

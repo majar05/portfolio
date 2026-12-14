@@ -1,151 +1,133 @@
-# Maja Rytkowska ✦ portfolio
+# into the flesh: portfolio of Maja Rytkowska
 
 A personal portfolio website for my Creative Industries Management studies at SRH University Berlin.
-Live at **https://majar05.github.io/portfolio/**
 
-Plain HTML, CSS and JavaScript. No frameworks, no build step, and no outside services:
-the fonts and the animation library are stored in this project.
+- **Live site:** https://majar05.github.io/portfolio/
+- **Miro moodboard:** https://miro.com/app/board/uXjVEPHJ38c=/
 
+Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 **Preview:** open the folder in VS Code, right-click `index.html` and choose **Open with Live Server**.
 
 
-## 1. Concept and audience
+## 1. Concept
 
-**Concept: "a photo-booth keepsake".** The site feels like something you would keep in a box:
-a photo-booth strip with a bow on it, lace trims, a printed receipt, film negatives.
-It is based on my mood board *INTO THE FLESH*: raw, soft and intimate, lace and ribbons,
-womanhood and connection between women, a bit vintage and imperfect, not polished or corporate.
-
-- **Look:** white paper, soft grey "ASCII art" (pictures made of text characters) as a texture
-  in the background, and two pops of colour: cherry red and ballerina pink.
-- **Type:** *Bagel Fat One* (big, bubbly, fun) for headings, *DM Mono* (a typewriter-like font)
-  for text, which matches the ASCII art.
-- **Motion:** things sway like fabric, letters scramble like ASCII, the photo strip swings
-  when you touch it, and a pink curtain falls between pages. The motion is playful but switches
-  off for people who have "reduce motion" turned on.
-
-**Audience**
-1. My professors and fellow students, who assess the project.
-2. People from the creative industries (agencies, magazines, event and brand teams) who might
-   offer me an internship or a project, so the site should show taste and personality quickly.
-3. Friends and followers who find me through Instagram or TikTok (@howismaja).
+My portfolio is based on my moodboard "Into the Flesh": things that feel raw, tender and unfiltered.
+The site is a white page with soft grey ASCII art in the background and a retro photo-booth strip
+of me in the centre, with cherry red and pink as small accents.
+It shows who I am, my CV and three university projects, each on a separate projects page.
 
 
-## 2. Site structure
+## 2. Target audience
 
-| Page | What is on it |
-|------|---------------|
-| `index.html` | Home: my name with the photo strip, ribbon ticker, About, Contact |
-| `projects.html` | "The darkroom": 3 projects as film frames. Clicking one opens a pop-up sheet |
-| `cv.html` | "The receipt": my CV, printed like a photo-booth receipt |
-| `impressum.html` | Legal notice (required in Germany) |
-| `privacy.html` | Privacy policy (Datenschutzerklärung) |
+My professors and future internship and job contacts in the creative industries.
 
-Every page has the same header (logo + menu) and footer (with links to Impressum and Privacy).
+
+## 3. Site structure
+
+Every page has the same header (logo + menu: about, projects, cv, contact) and footer
+(links to Impressum and privacy policy).
+
+- **Home** (`index.html`)
+  - Hero: my name, the photo-booth strip (4 photos, swings when you touch it), a short intro
+  - About me: short text, three tags (raw, tender, unfiltered) and a button to my CV
+  - Contact: my email with a "copy" button, Instagram and TikTok (@howismaja)
+- **Projects** (`projects.html`, "the darkroom"): three film frames. Clicking one opens a pop-up with media and text:
+  - LumaSet: screen-recording video
+  - The Burning Man Legacy Fund: slideshow of 27 slides (arrows, keyboard or swipe)
+  - Into the Flesh: the moodboard image
+- **CV** (`cv.html`, "the receipt"): education, activities, skills, tools and languages, printed like a receipt
+- **Impressum** (`impressum.html`): legal notice (required in Germany)
+- **Privacy policy** (`privacy.html`): Datenschutzerklärung
 
 ```
 portfolio/
 ├── index.html, projects.html, cv.html, impressum.html, privacy.html
 ├── css/
-│   ├── main.css        The only CSS file pages load. Imports the others + all visual design
-│   ├── fonts.css       Loads the two fonts from assets/fonts/
-│   ├── variables.css   Colours, font names, sizes, spacing: change the look here
-│   ├── layout.css      Where things sit; mobile first, bigger screens from 640px and 1024px
-│   └── reset.css       Makes all browsers start from the same defaults
+│   ├── main.css        The only CSS file pages load: imports the others + the visual design
+│   ├── variables.css   Colours, fonts, sizes, spacing
+│   ├── layout.css      Where things sit (mobile first)
+│   ├── fonts.css       Loads the fonts from assets/fonts/
+│   └── reset.css       Same starting point in every browser
 ├── js/
-│   ├── main.js         Cursor, page curtain, scroll animations, project pop-ups, slideshow
-│   ├── ascii.js        Draws the ASCII art (skin-like lines, flowers, lace, flourishes, stars)
-│   └── vendor/         GSAP animation library (stored locally, not from a CDN)
+│   ├── main.js         Animations, page curtain, project pop-ups, video, slideshow
+│   ├── ascii.js        Draws the ASCII art
+│   └── vendor/         GSAP (stored locally)
 └── assets/
-    ├── fonts/          Bagel Fat One + DM Mono (.woff2) and their licences
-    ├── images/         booth-1..4.jpg (photo strip), projects/ (project pictures)
-    ├── photos/         my original photos (not used by the site, kept out of Git)
-    ├── icons/          favicon.svg
-    └── cv/             put cv.pdf here for the "download cv" button
+    ├── fonts/          Bagel Fat One + DM Mono and their licences
+    ├── images/         booth-1..4.jpg (photo strip)
+    ├── projects/       LumaSet video + poster, Burning Man slides, moodboard
+    └── icons/          favicon.svg
+    (a CV PDF can go in assets/cv/cv.pdf: the download button is hidden for now)
 ```
 
 
-## 3. How to change things
+## 4. Projects
 
-### Project descriptions and pictures (`projects.html`)
-Each project appears twice: as a **card** on the page and as a **sheet** (the pop-up).
-Change both.
-
-| Project | Card picture | Card text | Pop-up picture | Pop-up text |
-|---------|-------------|-----------|----------------|-------------|
-| LumaSet | lines 78–79 | line 86 | lines 96–97 | line 100 |
-| The Burning Man Legacy Fund | lines 112–113 | line 120 | lines 130–131 | line 134 |
-| Into the Flesh | lines 146–147 | line 154 | lines 164–165 | line 168 |
-
-(Line numbers are correct as of this version. If you add lines above, they move down a bit:
-search for the project name instead.)
-
-**Adding project pictures**
-1. Save the picture in `assets/images/projects/`, e.g. `lumaset.jpg` (about 1200px wide).
-2. In `projects.html`, delete the line that starts with `<div class="ascii"`.
-3. On the line under it, remove `<!--` at the start and `-->` at the end, so the `<img>` becomes active.
-4. Replace `DESCRIBE THE PICTURE` with a short description (for screen readers).
-
-**Changing a description:** replace `(description coming soon)` with your text.
-In the pop-up you can add more paragraphs: copy the whole `<p>...</p>` line.
-
-### Other things
-- **About text, hero text:** `index.html`, search for `EDIT ME`.
-- **CV:** `cv.html`, replace everything in `[square brackets]`.
-- **Impressum / Privacy:** fill in `[Street and house number]` and `[Postcode and city]`.
-- **Colours and fonts:** `css/variables.css`.
-- **A new photo in the strip:** resize to about 900px wide, save in `assets/images/`, change the `src` in `index.html`.
-
-### Animation "switches" you can put on any element
-`data-split="chars"` (letters stretch in) · `data-split="lines"` (lines slide up) ·
-`data-scramble` (text scrambles in) · `data-pop` (children pop in like stickers) ·
-`data-float` (gentle sway).
-ASCII art: `<div class="ascii" data-art="flow" data-tone="soft"></div>`
-(art: flow, flower, flourish, vine, lace, stars, word, and bow only on the photo strip · tone: grey, soft, pink, red, ink).
+- **LumaSet** (video): a group project for Digital Media Technology, a web app with filters and lighting that work for every skin tone.
+- **The Burning Man Legacy Fund** (slideshow): a marketing analysis and campaign for International Entertainment Marketing, made with Mireta Küling.
+- **Into the Flesh** (moodboard): the collage of images and words this whole site is based on.
 
 
-## 4. Privacy and technical notes
+## 5. Tools
 
-- **No Google Fonts, no CDN.** Fonts are in `assets/fonts/` and loaded by `css/fonts.css`;
-  GSAP is in `js/vendor/`. A visitor's browser only talks to GitHub Pages, which hosts the site.
-- **No cookies, no tracking.** Only one small note in the browser's session storage
-  (so the curtain knows to open). It's deleted when the tab closes.
-- **Accessibility:** a "skip to content" link, one main heading per page, alt texts on photos,
-  visible focus outlines, the pop-ups work with the keyboard (Escape closes them),
-  and "reduce motion" turns off the big animations.
-- **Phones:** every page is designed mobile first. The star cursor only appears on devices with a mouse.
-- **Licences:** Bagel Fat One and DM Mono use the SIL Open Font License (files in `assets/fonts/`).
-  GSAP 3.13 is free to use under the GreenSock Standard License.
+- **Miro:** moodboard
+- **VS Code + Live Server:** editing and preview
+- **Git, GitHub, GitHub Pages:** versions and publishing
+- **Claude Code in VS Code:** writing the code from my prompts
+- **Claude chat:** setup help, writing prompts, drafting texts, converting my video and slides for the web
+- **GSAP:** animations (stored locally)
 
 
-## 5. Where AI helped / What I decided myself
+## 6. Process
 
-I built this site together with an AI coding assistant (Claude by Anthropic). This is how we
-split the work.
+I set up GitHub, VS Code and Git, made my moodboard and turned it into a detailed brief for Claude Code.
+After the first version I reviewed everything in Live Server and edited it down: I removed elements that
+felt too busy (a pink ticker, a countdown intro, word bubbles, most of the bows), simplified the design
+and rewrote the texts in my own words. Since I don't have work experience yet, I used three university
+projects and added real media for each.
 
-<!-- EDIT ME: check this section and change anything that isn't accurate -->
+
+## 7. Where AI helped / What I decided myself
 
 **What I decided myself**
-- The idea and the mood: my mood board *INTO THE FLESH* (lace, bows, womanhood, raw and intimate),
-  and that the site must feel handmade and retro, **not** like a generic AI website.
-- The main features: a photo-booth strip in the centre that rotates about 40° on hover,
-  a star cursor, ASCII art in the background that reacts to the mouse, a marquee,
-  page transitions, and a fun contact moment.
-- The design choices: white background, Bagel Fat One as the display font, cherry red +
-  ballerina pink as the accents, soft greys for the ASCII art.
-- The inspiration (fradesign.it, tigranz.com, the photo-booth and ASCII references I collected).
-- The content: my photos, my projects (LumaSet, The Burning Man Legacy Fund, Into the Flesh),
-  my contact details and social media.
-- The rules: plain HTML/CSS/JS, GitHub Pages, mobile friendly, accessible, and (following my
-  professor's brief) no external fonts or libraries, plus an Impressum and a privacy policy.
-- Reviewing every step and asking for changes.
+- The concept and moodboard, and the photo-booth idea
+- Fonts and colours
+- Which projects to show
+- All texts about me
+- What to cut when it felt like too much
 
 **Where AI helped**
-- Turning my direction into a concrete design plan (layout, motion ideas such as the
-  photo-booth countdown, the curtain transition and the receipt CV).
-- Writing most of the HTML, CSS and JavaScript, including the ASCII art engine (`js/ascii.js`)
-  and the GSAP animations (`js/main.js`).
-- Resizing my photos for the web and downloading the fonts and GSAP into the project.
-- Placeholder texts (About, hero line) and first drafts of the Impressum and privacy policy,
-  which I need to check and complete.
-- Testing the pages on desktop and phone sizes and fixing bugs.
+- Writing and fixing the code
+- Suggesting structure and animations
+- Explaining each change
+- Helping me phrase texts and set up Git and GitHub
+
+
+## 8. Privacy notes
+
+- Fonts and GSAP are stored locally: no Google Fonts and no CDN.
+- No cookies and no tracking.
+- My original photos are kept out of the repository (`.gitignore`).
+- An Impressum and a privacy policy are included. They give my email as contact, not a postal address.
+- The site is online for the duration of the course and will be unpublished after grading.
+
+
+## 9. How to change things
+
+| What | File | Where |
+|------|------|-------|
+| Intro text under the photo strip | `index.html` | lines 89–92 |
+| Photo-strip pictures | `index.html` | lines 78–81 (photos in `assets/images/`, about 900px wide) |
+| About text | `index.html` | line 109 |
+| About tags | `index.html` | lines 112–116 |
+| Email, Instagram, TikTok | `index.html` | lines 132–148 |
+| LumaSet: card picture / video / text | `projects.html` | line 76 / lines 92–94 / line 97 |
+| Burning Man: card picture / slides / text | `projects.html` | line 108 / lines 128–156 / line 165 |
+| Into the Flesh: card picture / pop-up picture / text | `projects.html` | line 176 / line 191 / line 196 |
+| CV sections (education, activities, skills, tools, languages) | `cv.html` | lines 71–117 |
+| CV download button (add `assets/cv/cv.pdf` first) | `cv.html` | line 130 |
+| Contact details in Impressum / privacy policy | `impressum.html`, `privacy.html` | impressum lines 62–63 and 74–75, privacy lines 64–65 |
+| Colours and fonts | `css/variables.css` | lines 12–24 |
+
+Line numbers are correct for this version. If lines are added above, search for the text instead.
+Each project appears twice in `projects.html`: as a card on the page and as the pop-up, so change both.

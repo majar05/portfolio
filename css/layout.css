@@ -5,7 +5,7 @@
    ========================================================== */
 
 body {
-  overflow-x: clip; /* rotated strip and ribbons never cause sideways scroll */
+  overflow-x: clip; /* rotated strip never causes sideways scroll */
 }
 
 .wrap {
@@ -164,27 +164,6 @@ body {
   }
 
   .hero .ascii--br { width: min(30vw, 440px); height: 46vh; }
-}
-
-/* ---------- Ribbons (marquee) ---------- */
-.ribbons {
-  position: relative;
-  height: clamp(9rem, 6rem + 12vw, 15rem);
-  margin-block: var(--space-lg);
-}
-
-.ribbon {
-  position: absolute;
-  left: -5vw;
-  width: 110vw;
-  top: 50%;
-  overflow: hidden;
-}
-
-.ribbon__track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
 }
 
 /* ---------- Sections ---------- */

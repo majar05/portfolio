@@ -384,39 +384,8 @@ html:not(.gsap) .booth:hover .booth__tilt { rotate: 40deg; }
 
 
 /* ==========================================================
-   5. RIBBONS & ABOUT
+   5. ABOUT
    ========================================================== */
-.ribbon {
-  translate: 0 -50%;
-}
-
-.ribbon--line {
-  rotate: 3deg;
-  padding-block: 0.6em;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  background: #fff;
-  border-block: 1px solid var(--color-ink);
-}
-
-.ribbon__item {
-  padding-inline: 0.6em;
-}
-
-.ribbon__item i {
-  font-style: normal;
-  color: var(--color-red);
-  padding-left: 1.2em;
-}
-
-/* CSS fallback marquee if GSAP doesn't load */
-html:not(.gsap) .ribbon__track { animation: marquee 40s linear infinite; }
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
 .about__title {
   font-size: var(--text-xl);
   text-transform: lowercase;
@@ -1093,5 +1062,4 @@ html:has(.sheet[open]) { overflow: hidden; }
 
   .booth__tilt { transition: none; }
   html:not(.gsap) .booth:hover .booth__tilt { rotate: 0deg; }
-  .ribbon__track { animation: none !important; }
 }
